@@ -1,5 +1,5 @@
 /* Kitab service worker — keeps the app usable offline. Bump VERSION on each release. */
-const VERSION = 'kitab-v1.0.0';
+const VERSION = 'kitab-v1.1.0';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'epub.min.js', 'jszip.min.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
@@ -15,7 +15,9 @@ self.addEventListener('activate', e => {
 // Other sites (catalogues, dictionaries) are never cached here.
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.epub')) return; // books are stored by the app itself, not in this cache
   e.respondWith(caches.open(VERSION).then(async cache => {
     const hit = await cache.match(req, { ignoreSearch: true }) ||
       (req.mode === 'navigate' ? await cache.match('index.html') : undefined);

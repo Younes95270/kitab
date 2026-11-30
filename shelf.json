@@ -1,0 +1,148 @@
+{
+ "title": "Claude's picks",
+ "books": [
+  {
+   "id": "shelf:william-morris_the-well-at-the-worlds-end",
+   "file": "books/william-morris_the-well-at-the-worlds-end.epub",
+   "cover": "books/covers/william-morris_the-well-at-the-worlds-end.jpg",
+   "title": "The Well at the World’s End",
+   "author": "William Morris",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A young prince’s long quest across a medieval world.",
+   "size": 1098797
+  },
+  {
+   "id": "shelf:e-r-eddison_the-worm-ouroboros",
+   "file": "books/e-r-eddison_the-worm-ouroboros.epub",
+   "cover": "books/covers/e-r-eddison_the-worm-ouroboros.jpg",
+   "title": "The Worm Ouroboros",
+   "author": "E. R. Eddison",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "Epic high fantasy of warring kingdoms — admired by Tolkien.",
+   "size": 901639
+  },
+  {
+   "id": "shelf:marcus-aurelius_meditations_george-long",
+   "file": "books/marcus-aurelius_meditations_george-long.epub",
+   "cover": "books/covers/marcus-aurelius_meditations_george-long.jpg",
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "A Roman emperor’s private notes on self-mastery.",
+   "size": 732638
+  },
+  {
+   "id": "shelf:seneca_moral-letters-to-lucilius_richard-m-gummere",
+   "file": "books/seneca_moral-letters-to-lucilius_richard-m-gummere.epub",
+   "cover": "books/covers/seneca_moral-letters-to-lucilius_richard-m-gummere.jpg",
+   "title": "Moral Letters to Lucilius",
+   "author": "Seneca",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "124 letters of practical advice on how to live.",
+   "size": 1070760
+  },
+  {
+   "id": "shelf:p-t-barnum_the-art-of-money-getting",
+   "file": "books/p-t-barnum_the-art-of-money-getting.epub",
+   "cover": "books/covers/p-t-barnum_the-art-of-money-getting.jpg",
+   "title": "The Art of Money Getting",
+   "author": "P. T. Barnum",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "Golden rules for making money — short and direct.",
+   "size": 590701
+  },
+  {
+   "id": "shelf:niccolo-machiavelli_the-prince_w-k-marriott",
+   "file": "books/niccolo-machiavelli_the-prince_w-k-marriott.epub",
+   "cover": "books/covers/niccolo-machiavelli_the-prince_w-k-marriott.jpg",
+   "title": "The Prince",
+   "author": "Niccolò Machiavelli",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "The classic handbook of power and leadership.",
+   "size": 458888
+  },
+  {
+   "id": "shelf:adam-smith_the-wealth-of-nations",
+   "file": "books/adam-smith_the-wealth-of-nations.epub",
+   "cover": "books/covers/adam-smith_the-wealth-of-nations.jpg",
+   "title": "The Wealth of Nations",
+   "author": "Adam Smith",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "The founding book of economics. Long.",
+   "size": 1349307
+  },
+  {
+   "id": "shelf:william-james_pragmatism",
+   "file": "books/william-james_pragmatism.epub",
+   "cover": "books/covers/william-james_pragmatism.jpg",
+   "title": "Pragmatism",
+   "author": "William James",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "Judge ideas by their practical consequences.",
+   "size": 728827
+  },
+  {
+   "id": "shelf:gustave-le-bon_the-crowd_t-fisher-unwin-ltd",
+   "file": "books/gustave-le-bon_the-crowd_t-fisher-unwin-ltd.epub",
+   "cover": "books/covers/gustave-le-bon_the-crowd_t-fisher-unwin-ltd.jpg",
+   "title": "The Crowd",
+   "author": "Gustave Le Bon",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "How crowds think, and how they are led.",
+   "size": 747587
+  },
+  {
+   "id": "shelf:william-james_the-varieties-of-religious-experience",
+   "file": "books/william-james_the-varieties-of-religious-experience.epub",
+   "cover": "books/covers/william-james_the-varieties-of-religious-experience.jpg",
+   "title": "The Varieties of Religious Experience",
+   "author": "William James",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "Psychology of belief and inner experience.",
+   "size": 964789
+  },
+  {
+   "id": "shelf:bram-stoker_dracula",
+   "file": "books/bram-stoker_dracula.epub",
+   "cover": "books/covers/bram-stoker_dracula.jpg",
+   "title": "Dracula",
+   "author": "Bram Stoker",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "The gothic classic, told in letters and diaries.",
+   "size": 631647
+  },
+  {
+   "id": "shelf:jane-austen_pride-and-prejudice",
+   "file": "books/jane-austen_pride-and-prejudice.epub",
+   "cover": "books/covers/jane-austen_pride-and-prejudice.jpg",
+   "title": "Pride and Prejudice",
+   "author": "Jane Austen",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Elizabeth Bennet, Mr Darcy and the art of first impressions.",
+   "size": 829118
+  },
+  {
+   "id": "shelf:arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+   "file": "books/arthur-conan-doyle_the-adventures-of-sherlock-holmes.epub",
+   "cover": "books/covers/arthur-conan-doyle_the-adventures-of-sherlock-holmes.jpg",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Twelve cases of the great detective.",
+   "size": 740797
+  }
+ ]
+}

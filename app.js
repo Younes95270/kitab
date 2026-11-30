@@ -1,7 +1,7 @@
 /* Kitab — free ebook reader (PWA). No build step; epub.js + JSZip loaded before this file. */
 {
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,7 +45,7 @@ const DB = (() => {
 
 const settings = Object.assign({
   font: 'iowan', size: 100, spacing: 1.5, margin: 'm', theme: 'white', columns: 'auto',
-  proxy: '', translateTo: 'fr', sort: 'recent', filter: 'all', storeLang: ['fr', 'en'], storeSource: 'gutenberg'
+  proxy: '', translateTo: 'fr', sort: 'recent', filter: 'all', storeLang: ['fr', 'en'], storeSource: 'picks'
 }, LS.get('settings', {}));
 const save = () => LS.set('settings', settings);
 
@@ -231,6 +231,8 @@ function bookMenu(b) {
 let storeLoaded = false, storeNext = null, storeItems = [], storeQuery = '', storeSeq = 0;
 function syncStoreControls() {
   $$('#store-source button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.storeSource));
+  $('#store-lang').hidden = settings.storeSource === 'picks';
+  $('#store-q').placeholder = settings.storeSource === 'picks' ? 'Filter Claude’s picks' : 'Title or author — e.g. Hugo, Austen, Le Comte de Monte-Cristo';
   $$('#store-lang button').forEach(b => b.classList.toggle('on', settings.storeLang.includes(b.dataset.v)));
 }
 $('#store-source').addEventListener('click', e => {
@@ -255,6 +257,7 @@ async function storeSearch(q = '', more = false) {
   const st = $('#store-status'), list = $('#store-list'), moreBtn = $('#store-more');
   if (!more) { storeItems = []; list.innerHTML = ''; storeNext = null; }
   moreBtn.hidden = true;
+  if (settings.storeSource === 'picks') return renderPicks(q);
   if (!navigator.onLine) { st.textContent = 'You are offline. Your downloaded books are in the Library.'; return; }
   st.textContent = more ? 'Loading more…' : (q ? `Searching for “${q}”…` : 'Loading popular books…');
   try {
@@ -307,11 +310,39 @@ async function storeSearch(q = '', more = false) {
   }
 }
 
-$('#store-list').addEventListener('click', async e => {
-  const btn = e.target.closest('button[data-i]'); if (!btn) return;
-  const it = storeItems[+btn.dataset.i];
-  if (btn.classList.contains('done')) return openBook(it.id);
-  if (btn.disabled) return;
+async function renderPicks(q) {
+  const st = $('#store-status'), list = $('#store-list');
+  st.textContent = 'Loading…';
+  let shelf;
+  try { shelf = await (await fetch('shelf.json', { cache: 'no-cache' })).json(); }
+  catch { try { shelf = await (await fetch('shelf.json')).json(); } catch { st.textContent = 'The picks list is not available offline yet. Open the app once with internet.'; return; } }
+  const ql = (q || '').toLowerCase();
+  storeItems = shelf.books.filter(b => !ql || (b.title + ' ' + b.author + ' ' + b.category).toLowerCase().includes(ql))
+    .map(b => ({ ...b, source: 'picks', coverUrl: b.cover, epub: b.file, page: '', extra: '' }));
+  const have = new Set((await DB.all().catch(() => [])).map(b => b.id));
+  const missing = storeItems.filter(it => !have.has(it.id)).length;
+  st.innerHTML = storeItems.length ? `${storeItems.length} free books chosen for you · ${missing ? `<button class="btn ghost" id="dl-all" style="min-height:36px;margin-left:8px">Download all (${missing})</button>` : 'all in your library'}` : 'No pick matches this filter.';
+  let cat = '';
+  list.innerHTML = storeItems.map((it, i) => {
+    const head = it.category !== cat ? `<li class="grp"><h2>${esc(cat = it.category)}</h2><span>${storeItems.filter(x => x.category === it.category).length} books</span></li>` : '';
+    return head + `<li class="res">
+      <span class="cover">${it.coverUrl ? `<img src="${esc(it.coverUrl)}" alt="" loading="lazy">` : genCover(it.title, it.author)}</span>
+      <div><h3>${esc(it.title)}</h3><p>${esc(it.author)} · ${(it.size / 1048576).toFixed(1)} MB</p><p class="blurb">${esc(it.blurb || '')}</p></div>
+      <button class="btn${have.has(it.id) ? ' done' : ''}" data-i="${i}">${have.has(it.id) ? 'Read' : 'Download'}</button>
+    </li>`;
+  }).join('');
+  $('#store-more').hidden = true;
+  const all = $('#dl-all');
+  if (all) all.onclick = async () => {
+    all.disabled = true;
+    const btns = $$('#store-list button[data-i]:not(.done)');
+    let n = 0;
+    for (const b of btns) { all.textContent = `Downloading ${++n} of ${btns.length}…`; await downloadItem(storeItems[+b.dataset.i], b, true); }
+    all.textContent = 'Done'; toast('All picks are in your library');
+  };
+}
+
+async function downloadItem(it, btn, quiet = false) {
   btn.disabled = true; btn.textContent = '0%';
   try {
     const r = await netFetch(it.epub);
@@ -319,11 +350,20 @@ $('#store-list').addEventListener('click', async e => {
     btn.textContent = 'Saving…';
     await addBook(buf, it);
     btn.disabled = false; btn.classList.add('done'); btn.textContent = 'Read';
-    toast(`“${it.title}” is in your library`);
+    if (!quiet) toast(`“${it.title}” is in your library`);
+    return true;
   } catch (err) {
     btn.disabled = false; btn.textContent = 'Download';
-    downloadFailed(it, err);
+    if (!quiet) downloadFailed(it, err); else toast(`“${it.title}” failed: ${err.message}`);
+    return false;
   }
+}
+$('#store-list').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-i]'); if (!btn) return;
+  const it = storeItems[+btn.dataset.i];
+  if (btn.classList.contains('done')) return openBook(it.id);
+  if (btn.disabled) return;
+  downloadItem(it, btn);
 });
 
 function downloadFailed(it, err) {
@@ -334,7 +374,7 @@ function downloadFailed(it, err) {
   m.innerHTML = `<h3>Download didn’t work</h3>
     <p>${esc(why)}</p>
     <p>You can still get the book: open its page, download the EPUB in Safari, then use <b>Import</b> in the Library (the file is in Files › Downloads).</p>
-    <p><a href="${esc(it.epub)}" target="_blank" rel="noopener">Download the EPUB in Safari</a> &nbsp;·&nbsp; <a href="${esc(it.page)}" target="_blank" rel="noopener">Open the book’s page</a></p>
+    <p><a href="${esc(it.epub)}" target="_blank" rel="noopener">Download the EPUB in Safari</a>${it.page ? ` &nbsp;·&nbsp; <a href="${esc(it.page)}" target="_blank" rel="noopener">Open the book’s page</a>` : ''}</p>
     ${settings.proxy ? '' : '<p>To make in-app downloads work, set up the free download proxy (Settings › Download proxy).</p>'}
     <button data-a="cancel">Close</button>`;
   m.onclick = e => { if (e.target.closest('button')) closeSheets(); };
@@ -403,6 +443,7 @@ body p,body div,body li,body blockquote,body dd{line-height:${settings.spacing}!
 body *{color:inherit!important;background-color:transparent!important}
 a,a *{color:${t.link}!important}
 img,svg,image{max-width:100%!important}
+section.epub-type-contains-word-titlepage h1,section.epub-type-contains-word-titlepage p,section.epub-type-contains-word-colophon h2,section.epub-type-contains-word-imprint h2,[epub\\:type~="title"][style*="-999"]{display:none!important}
 ${settings.theme === 'dark' || settings.theme === 'black' ? 'img{opacity:.88}' : ''}
 ::selection{background:${t.sel}}`;
 }

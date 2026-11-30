@@ -47,3 +47,9 @@ Remplace les fichiers modifiés dans le dépôt GitHub, et change `VERSION` dans
 | `worker.js` | Relais optionnel pour Cloudflare (n'est pas utilisé par GitHub Pages) |
 
 Gestes de lecture : toucher à droite = page suivante, à gauche = page précédente, au centre = menus. Glisser fonctionne aussi. Appui long sur un mot = définition + traduction (connexion nécessaire).
+
+## Rayon « Claude's picks »
+
+Les livres du dossier `books/` (éditions Standard Ebooks, domaine public, licence CC0) sont listés dans `shelf.json` et apparaissent dans **Store › Claude's picks**, avec un bouton **Download all**. Comme ils sont hébergés sur le même site que l'app, leur téléchargement fonctionne toujours, sans relais.
+
+Pour ajouter un livre : dépose l'EPUB dans `books/`, sa couverture (jpg) dans `books/covers/`, et ajoute une entrée dans `shelf.json`.
