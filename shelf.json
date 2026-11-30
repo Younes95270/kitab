@@ -2,6 +2,105 @@
  "title": "Claude's picks",
  "books": [
   {
+   "id": "shelf:robert-e-howard_conan-stories",
+   "file": "books/robert-e-howard_conan-stories.epub",
+   "cover": "books/covers/robert-e-howard_conan-stories.jpg",
+   "title": "Conan Stories",
+   "author": "Robert E. Howard",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "The original Conan: sword, sorcery and lost kingdoms.",
+   "size": 927478
+  },
+  {
+   "id": "shelf:a-merritt_the-moon-pool",
+   "file": "books/a-merritt_the-moon-pool.epub",
+   "cover": "books/covers/a-merritt_the-moon-pool.jpg",
+   "title": "The Moon Pool",
+   "author": "A. Merritt",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A hidden world beneath the Pacific — pulp fantasy classic.",
+   "size": 572237
+  },
+  {
+   "id": "shelf:george-macdonald_phantastes",
+   "file": "books/george-macdonald_phantastes.epub",
+   "cover": "books/covers/george-macdonald_phantastes.jpg",
+   "title": "Phantastes",
+   "author": "George MacDonald",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A dreamlike journey into Fairy Land that inspired C. S. Lewis.",
+   "size": 774199
+  },
+  {
+   "id": "shelf:edgar-rice-burroughs_a-princess-of-mars",
+   "file": "books/edgar-rice-burroughs_a-princess-of-mars.epub",
+   "cover": "books/covers/edgar-rice-burroughs_a-princess-of-mars.jpg",
+   "title": "A Princess of Mars",
+   "author": "Edgar Rice Burroughs",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A soldier wakes on Mars, amid warring tribes — an ancestor of Dune.",
+   "size": 704451
+  },
+  {
+   "id": "shelf:h-rider-haggard_she",
+   "file": "books/h-rider-haggard_she.epub",
+   "cover": "books/covers/h-rider-haggard_she.jpg",
+   "title": "She",
+   "author": "H. Rider Haggard",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "An expedition to a lost African kingdom ruled by an immortal queen.",
+   "size": 1170802
+  },
+  {
+   "id": "shelf:h-p-lovecraft_short-fiction",
+   "file": "books/h-p-lovecraft_short-fiction.epub",
+   "cover": "books/covers/h-p-lovecraft_short-fiction.jpg",
+   "title": "Short Fiction",
+   "author": "H. P. Lovecraft",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "Cosmic horror, Cthulhu and the Dreamlands.",
+   "size": 942976
+  },
+  {
+   "id": "shelf:h-g-wells_the-time-machine",
+   "file": "books/h-g-wells_the-time-machine.epub",
+   "cover": "books/covers/h-g-wells_the-time-machine.jpg",
+   "title": "The Time Machine",
+   "author": "H. G. Wells",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "The first great time-travel story.",
+   "size": 534888
+  },
+  {
+   "id": "shelf:david-lindsay_a-voyage-to-arcturus",
+   "file": "books/david-lindsay_a-voyage-to-arcturus.epub",
+   "cover": "books/covers/david-lindsay_a-voyage-to-arcturus.jpg",
+   "title": "A Voyage to Arcturus",
+   "author": "David Lindsay",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A strange philosophical odyssey on an alien planet.",
+   "size": 830430
+  },
+  {
+   "id": "shelf:h-g-wells_the-war-of-the-worlds",
+   "file": "books/h-g-wells_the-war-of-the-worlds.epub",
+   "cover": "books/covers/h-g-wells_the-war-of-the-worlds.jpg",
+   "title": "The War of the Worlds",
+   "author": "H. G. Wells",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "The Martian invasion of England.",
+   "size": 799348
+  },
+  {
    "id": "shelf:william-morris_the-well-at-the-worlds-end",
    "file": "books/william-morris_the-well-at-the-worlds-end.epub",
    "cover": "books/covers/william-morris_the-well-at-the-worlds-end.jpg",
@@ -13,6 +112,17 @@
    "size": 1098797
   },
   {
+   "id": "shelf:william-morris_the-wood-beyond-the-world",
+   "file": "books/william-morris_the-wood-beyond-the-world.epub",
+   "cover": "books/covers/william-morris_the-wood-beyond-the-world.jpg",
+   "title": "The Wood Beyond the World",
+   "author": "William Morris",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "A short enchanted quest by the father of modern fantasy.",
+   "size": 706364
+  },
+  {
    "id": "shelf:e-r-eddison_the-worm-ouroboros",
    "file": "books/e-r-eddison_the-worm-ouroboros.epub",
    "cover": "books/covers/e-r-eddison_the-worm-ouroboros.jpg",
@@ -22,6 +132,39 @@
    "category": "Fantasy",
    "blurb": "Epic high fantasy of warring kingdoms — admired by Tolkien.",
    "size": 901639
+  },
+  {
+   "id": "shelf:boethius_the-consolation-of-philosophy_h-r-james",
+   "file": "books/boethius_the-consolation-of-philosophy_h-r-james.epub",
+   "cover": "books/covers/boethius_the-consolation-of-philosophy_h-r-james.jpg",
+   "title": "The Consolation of Philosophy",
+   "author": "Boethius",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Written in prison: how to stay steady when fortune turns.",
+   "size": 1121267
+  },
+  {
+   "id": "shelf:seneca_dialogues_aubrey-stewart",
+   "file": "books/seneca_dialogues_aubrey-stewart.epub",
+   "cover": "books/covers/seneca_dialogues_aubrey-stewart.jpg",
+   "title": "Dialogues",
+   "author": "Seneca",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Includes On the Shortness of Life and On Anger.",
+   "size": 1135427
+  },
+  {
+   "id": "shelf:ralph-waldo-emerson_essays",
+   "file": "books/ralph-waldo-emerson_essays.epub",
+   "cover": "books/covers/ralph-waldo-emerson_essays.jpg",
+   "title": "Essays",
+   "author": "Ralph Waldo Emerson",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Includes Self-Reliance, the founding text of self-help.",
+   "size": 929893
   },
   {
    "id": "shelf:marcus-aurelius_meditations_george-long",
@@ -46,6 +189,28 @@
    "size": 1070760
   },
   {
+   "id": "shelf:epictetus_short-works_george-long",
+   "file": "books/epictetus_short-works_george-long.epub",
+   "cover": "books/covers/epictetus_short-works_george-long.jpg",
+   "title": "Short Works",
+   "author": "Epictetus",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "The Enchiridion: the Stoic handbook, short and sharp.",
+   "size": 502443
+  },
+  {
+   "id": "shelf:henry-david-thoreau_walden",
+   "file": "books/henry-david-thoreau_walden.epub",
+   "cover": "books/covers/henry-david-thoreau_walden.jpg",
+   "title": "Walden",
+   "author": "Henry David Thoreau",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Two years living simply by a pond — on freedom and essentials.",
+   "size": 995063
+  },
+  {
    "id": "shelf:p-t-barnum_the-art-of-money-getting",
    "file": "books/p-t-barnum_the-art-of-money-getting.epub",
    "cover": "books/covers/p-t-barnum_the-art-of-money-getting.jpg",
@@ -55,6 +220,17 @@
    "category": "Business",
    "blurb": "Golden rules for making money — short and direct.",
    "size": 590701
+  },
+  {
+   "id": "shelf:benjamin-franklin_the-autobiography-of-benjamin-franklin",
+   "file": "books/benjamin-franklin_the-autobiography-of-benjamin-franklin.epub",
+   "cover": "books/covers/benjamin-franklin_the-autobiography-of-benjamin-franklin.jpg",
+   "title": "The Autobiography of Benjamin Franklin",
+   "author": "Benjamin Franklin",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "A self-made entrepreneur on discipline and habits.",
+   "size": 606722
   },
   {
    "id": "shelf:niccolo-machiavelli_the-prince_w-k-marriott",
@@ -68,6 +244,28 @@
    "size": 458888
   },
   {
+   "id": "shelf:p-t-barnum_struggles-and-triumphs",
+   "file": "books/p-t-barnum_struggles-and-triumphs.epub",
+   "cover": "books/covers/p-t-barnum_struggles-and-triumphs.jpg",
+   "title": "Struggles and Triumphs",
+   "author": "P. T. Barnum",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "The life of America’s greatest showman and marketer.",
+   "size": 1204314
+  },
+  {
+   "id": "shelf:thorstein-veblen_the-theory-of-the-leisure-class",
+   "file": "books/thorstein-veblen_the-theory-of-the-leisure-class.epub",
+   "cover": "books/covers/thorstein-veblen_the-theory-of-the-leisure-class.jpg",
+   "title": "The Theory of the Leisure Class",
+   "author": "Thorstein Veblen",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "Where the idea of “conspicuous consumption” comes from.",
+   "size": 710670
+  },
+  {
    "id": "shelf:adam-smith_the-wealth-of-nations",
    "file": "books/adam-smith_the-wealth-of-nations.epub",
    "cover": "books/covers/adam-smith_the-wealth-of-nations.jpg",
@@ -79,15 +277,15 @@
    "size": 1349307
   },
   {
-   "id": "shelf:william-james_pragmatism",
-   "file": "books/william-james_pragmatism.epub",
-   "cover": "books/covers/william-james_pragmatism.jpg",
-   "title": "Pragmatism",
-   "author": "William James",
+   "id": "shelf:friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
+   "file": "books/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern.epub",
+   "cover": "books/covers/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern.jpg",
+   "title": "Beyond Good and Evil",
+   "author": "Friedrich Nietzsche",
    "lang": "en",
    "category": "Psychology",
-   "blurb": "Judge ideas by their practical consequences.",
-   "size": 728827
+   "blurb": "Nietzsche on the hidden motives behind our values.",
+   "size": 705390
   },
   {
    "id": "shelf:gustave-le-bon_the-crowd_t-fisher-unwin-ltd",
@@ -101,6 +299,28 @@
    "size": 747587
   },
   {
+   "id": "shelf:william-james_pragmatism",
+   "file": "books/william-james_pragmatism.epub",
+   "cover": "books/covers/william-james_pragmatism.jpg",
+   "title": "Pragmatism",
+   "author": "William James",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "Judge ideas by their practical consequences.",
+   "size": 728827
+  },
+  {
+   "id": "shelf:friedrich-nietzsche_thus-spake-zarathustra_thomas-common",
+   "file": "books/friedrich-nietzsche_thus-spake-zarathustra_thomas-common.epub",
+   "cover": "books/covers/friedrich-nietzsche_thus-spake-zarathustra_thomas-common.jpg",
+   "title": "Thus Spake Zarathustra",
+   "author": "Friedrich Nietzsche",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "Nietzsche’s poetic call to overcome yourself.",
+   "size": 698387
+  },
+  {
    "id": "shelf:william-james_the-varieties-of-religious-experience",
    "file": "books/william-james_the-varieties-of-religious-experience.epub",
    "cover": "books/covers/william-james_the-varieties-of-religious-experience.jpg",
@@ -110,6 +330,28 @@
    "category": "Psychology",
    "blurb": "Psychology of belief and inner experience.",
    "size": 964789
+  },
+  {
+   "id": "shelf:arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+   "file": "books/arthur-conan-doyle_the-adventures-of-sherlock-holmes.epub",
+   "cover": "books/covers/arthur-conan-doyle_the-adventures-of-sherlock-holmes.jpg",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Twelve cases of the great detective.",
+   "size": 740797
+  },
+  {
+   "id": "shelf:alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall",
+   "file": "books/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.epub",
+   "cover": "books/covers/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.jpg",
+   "title": "The Count of Monte Cristo",
+   "author": "Alexandre Dumas",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Betrayal, escape, treasure and revenge. Long.",
+   "size": 1647616
   },
   {
    "id": "shelf:bram-stoker_dracula",
@@ -123,6 +365,39 @@
    "size": 631647
   },
   {
+   "id": "shelf:mary-shelley_frankenstein",
+   "file": "books/mary-shelley_frankenstein.epub",
+   "cover": "books/covers/mary-shelley_frankenstein.jpg",
+   "title": "Frankenstein",
+   "author": "Mary Shelley",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "The first science-fiction novel.",
+   "size": 684271
+  },
+  {
+   "id": "shelf:f-scott-fitzgerald_the-great-gatsby",
+   "file": "books/f-scott-fitzgerald_the-great-gatsby.epub",
+   "cover": "books/covers/f-scott-fitzgerald_the-great-gatsby.jpg",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Wealth, love and illusion in the Jazz Age.",
+   "size": 441924
+  },
+  {
+   "id": "shelf:arthur-conan-doyle_the-hound-of-the-baskervilles",
+   "file": "books/arthur-conan-doyle_the-hound-of-the-baskervilles.epub",
+   "cover": "books/covers/arthur-conan-doyle_the-hound-of-the-baskervilles.jpg",
+   "title": "The Hound of the Baskervilles",
+   "author": "Arthur Conan Doyle",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Holmes’s most famous case, on the moors.",
+   "size": 538694
+  },
+  {
    "id": "shelf:jane-austen_pride-and-prejudice",
    "file": "books/jane-austen_pride-and-prejudice.epub",
    "cover": "books/covers/jane-austen_pride-and-prejudice.jpg",
@@ -134,15 +409,26 @@
    "size": 829118
   },
   {
-   "id": "shelf:arthur-conan-doyle_the-adventures-of-sherlock-holmes",
-   "file": "books/arthur-conan-doyle_the-adventures-of-sherlock-holmes.epub",
-   "cover": "books/covers/arthur-conan-doyle_the-adventures-of-sherlock-holmes.jpg",
-   "title": "The Adventures of Sherlock Holmes",
-   "author": "Arthur Conan Doyle",
+   "id": "shelf:alexandre-dumas_the-three-musketeers_william-robson",
+   "file": "books/alexandre-dumas_the-three-musketeers_william-robson.epub",
+   "cover": "books/covers/alexandre-dumas_the-three-musketeers_william-robson.jpg",
+   "title": "The Three Musketeers",
+   "author": "Alexandre Dumas",
    "lang": "en",
    "category": "Classics",
-   "blurb": "Twelve cases of the great detective.",
-   "size": 740797
+   "blurb": "D’Artagnan and the musketeers — cloak and sword.",
+   "size": 1115993
+  },
+  {
+   "id": "shelf:robert-louis-stevenson_treasure-island",
+   "file": "books/robert-louis-stevenson_treasure-island.epub",
+   "cover": "books/covers/robert-louis-stevenson_treasure-island.jpg",
+   "title": "Treasure Island",
+   "author": "Robert Louis Stevenson",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Pirates, a map and Long John Silver.",
+   "size": 719655
   }
  ]
 }
