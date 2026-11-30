@@ -1,7 +1,7 @@
 /* Kitab — free ebook reader (PWA). No build step; epub.js + JSZip loaded before this file. */
 {
 'use strict';
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -134,11 +134,27 @@ $('#file-import').addEventListener('change', async e => {
   const files = [...e.target.files]; e.target.value = '';
   let ok = 0;
   for (const f of files) {
-    toast(`Importing ${f.name}…`, 8000);
-    try { await addBook(await f.arrayBuffer(), {}); ok++; }
-    catch (err) { toast(`“${f.name}” is not a readable EPUB file.`); await sleep(1500); }
+    try {
+      const buf = await f.arrayBuffer();
+      const head = new Uint8Array(buf.slice(0, 5));
+      const isPdf = String.fromCharCode(...head) === '%PDF-' || /\.pdf$/i.test(f.name);
+      if (isPdf) {
+        toast(`Converting “${f.name}”…`, 600000);
+        const r = await pdfToEpub(buf, f.name, msg => toast(`${f.name}: ${msg}`, 600000));
+        await addBook(r.epub, { title: r.title, author: r.author, source: 'pdf' });
+        if (r.mode === 'pages') toast('This PDF is a scan, so its pages were kept as pictures (no resizing of text).', 6000);
+      } else {
+        toast(`Importing “${f.name}”…`, 8000);
+        await addBook(buf, {});
+      }
+      ok++;
+    } catch (err) {
+      console.error(err);
+      toast(/not-epub/.test(err.message) ? `“${f.name}” is not an EPUB or PDF file.` : `“${f.name}” could not be imported: ${err.message}`, 6000);
+      await sleep(2500);
+    }
   }
-  if (ok) toast(ok === 1 ? 'Book added to your library' : `${ok} books added`);
+  if (ok) { await sleep(400); toast(ok === 1 ? 'Book added to your library' : `${ok} books added`); }
   go('library');
 });
 
@@ -164,8 +180,10 @@ let coverURLs = [];
 async function renderLibrary() {
   let books = [];
   try { books = await DB.all(); } catch (e) { toast('Storage is not available in this browser mode.'); }
-  $('#lib-sort').value = settings.sort; $('#lib-filter').value = settings.filter;
+  $('#lib-sort').value = settings.sort;
+  $$('#lib-filter button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.filter));
   const all = books.length;
+  renderHero(books);
   if (settings.filter !== 'all') books = books.filter(b => b.status === settings.filter);
   const by = {
     recent: (a, b) => (b.lastOpened || b.addedAt) - (a.lastOpened || a.addedAt),
@@ -199,7 +217,28 @@ async function renderLibrary() {
 }
 const sortName = n => { const p = String(n).trim().split(/\s+/); return (p.length > 1 ? p[p.length - 1] + ' ' : '') + p.join(' '); };
 $('#lib-sort').addEventListener('change', e => { settings.sort = e.target.value; save(); renderLibrary(); });
-$('#lib-filter').addEventListener('change', e => { settings.filter = e.target.value; save(); renderLibrary(); });
+$('#lib-filter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings.filter = b.dataset.v; save(); renderLibrary(); });
+
+let heroURL = '';
+function renderHero(books) {
+  const h = $('#lib-hero');
+  const cur = books.filter(b => b.status === 'reading' && b.lastOpened).sort((a, b) => b.lastOpened - a.lastOpened)[0];
+  if (heroURL) { URL.revokeObjectURL(heroURL); heroURL = ''; }
+  if (!cur) { h.hidden = true; h.innerHTML = ''; return; }
+  if (cur.cover instanceof Blob) heroURL = URL.createObjectURL(cur.cover);
+  const pct = Math.round((cur.percent || 0) * 100);
+  h.innerHTML = `<button class="cover hero-cover" data-resume aria-label="Resume ${esc(cur.title)}">${heroURL ? `<img src="${heroURL}" alt="">` : genCover(cur.title, cur.author)}</button>
+    <div class="hero-txt">
+      <p class="hero-k">Continue reading</p>
+      <h2>${esc(cur.title)}</h2>
+      <p class="hero-a">${esc(cur.author)}</p>
+      <div class="hero-bar"><span style="width:${pct}%"></span></div>
+      <p class="hero-p">${pct}% read</p>
+      <button class="btn sun" data-resume>Resume</button>
+    </div>`;
+  h.hidden = false;
+  h.onclick = e => { if (e.target.closest('[data-resume]')) openBook(cur.id); };
+}
 
 function bookMenu(b) {
   const m = $('#sheet-menu');
@@ -255,7 +294,7 @@ async function storeSearch(q = '', more = false) {
   storeLoaded = true; storeQuery = q;
   const seq = ++storeSeq;
   const st = $('#store-status'), list = $('#store-list'), moreBtn = $('#store-more');
-  if (!more) { storeItems = []; list.innerHTML = ''; storeNext = null; }
+  if (!more) { storeItems = []; list.innerHTML = ''; list.className = 'results'; storeNext = null; }
   moreBtn.hidden = true;
   if (settings.storeSource === 'picks') return renderPicks(q);
   if (!navigator.onLine) { st.textContent = 'You are offline. Your downloaded books are in the Library.'; return; }
@@ -322,14 +361,16 @@ async function renderPicks(q) {
   const have = new Set((await DB.all().catch(() => [])).map(b => b.id));
   const missing = storeItems.filter(it => !have.has(it.id)).length;
   st.innerHTML = storeItems.length ? `${storeItems.length} free books chosen for you · ${missing ? `<button class="btn ghost" id="dl-all" style="min-height:36px;margin-left:8px">Download all (${missing})</button>` : 'all in your library'}` : 'No pick matches this filter.';
-  let cat = '';
-  list.innerHTML = storeItems.map((it, i) => {
-    const head = it.category !== cat ? `<li class="grp"><h2>${esc(cat = it.category)}</h2><span>${storeItems.filter(x => x.category === it.category).length} books</span></li>` : '';
-    return head + `<li class="res">
-      <span class="cover">${it.coverUrl ? `<img src="${esc(it.coverUrl)}" alt="" loading="lazy">` : genCover(it.title, it.author)}</span>
-      <div><h3>${esc(it.title)}</h3><p>${esc(it.author)} · ${(it.size / 1048576).toFixed(1)} MB</p><p class="blurb">${esc(it.blurb || '')}</p></div>
-      <button class="btn${have.has(it.id) ? ' done' : ''}" data-i="${i}">${have.has(it.id) ? 'Read' : 'Download'}</button>
-    </li>`;
+  const cats = [...new Set(storeItems.map(it => it.category))];
+  list.className = 'shelves';
+  list.innerHTML = cats.map(cat => {
+    const its = storeItems.map((it, i) => [it, i]).filter(([it]) => it.category === cat);
+    return `<li class="shelf"><div class="shelf-h"><h2>${esc(cat)}</h2><span>${its.length} books</span></div>
+      <div class="shelf-row">${its.map(([it, i]) => `<div class="tile">
+        <button class="cover" data-p="${i}" aria-label="About ${esc(it.title)}">${it.coverUrl ? `<img src="${esc(it.coverUrl)}" alt="" loading="lazy">` : genCover(it.title, it.author)}${it.lang === 'fr' ? '' : '<span class="lang">EN</span>'}</button>
+        <div class="tt">${esc(it.title)}</div><div class="ta">${esc(it.author)}</div>
+        <button class="get${have.has(it.id) ? ' done' : ''}" data-i="${i}">${have.has(it.id) ? 'Read' : 'Download'}</button>
+      </div>`).join('')}</div></li>`;
   }).join('');
   $('#store-more').hidden = true;
   const all = $('#dl-all');
@@ -359,12 +400,31 @@ async function downloadItem(it, btn, quiet = false) {
   }
 }
 $('#store-list').addEventListener('click', e => {
+  const p = e.target.closest('[data-p]');
+  if (p) return pickSheet(+p.dataset.p);
   const btn = e.target.closest('button[data-i]'); if (!btn) return;
   const it = storeItems[+btn.dataset.i];
   if (btn.classList.contains('done')) return openBook(it.id);
   if (btn.disabled) return;
   downloadItem(it, btn);
 });
+
+function pickSheet(i) {
+  const it = storeItems[i]; const m = $('#sheet-menu');
+  const tileBtn = $(`#store-list button[data-i="${i}"]`);
+  const done = tileBtn && tileBtn.classList.contains('done');
+  m.innerHTML = `<div class="pick"><div class="cover">${it.coverUrl ? `<img src="${esc(it.coverUrl)}" alt="">` : genCover(it.title, it.author)}</div>
+    <div><h3>${esc(it.title)}</h3><p>${esc(it.author)} · ${(it.size / 1048576).toFixed(1)} MB · ${it.lang === 'fr' ? 'Français' : 'English'}</p>
+    <p class="pick-b">${esc(it.blurb || '')}</p>
+    <button class="btn wide" data-a="get">${done ? 'Read now' : 'Download'}</button></div></div>`;
+  m.onclick = ev => {
+    if (!ev.target.closest('[data-a=get]')) return;
+    closeSheets();
+    const b = $(`#store-list button[data-i="${i}"]`);
+    if (b && b.classList.contains('done')) openBook(it.id); else if (b) downloadItem(it, b);
+  };
+  openSheet(m);
+}
 
 function downloadFailed(it, err) {
   const m = $('#sheet-menu');
@@ -422,6 +482,7 @@ const THEMES = {
 };
 const FONTS = {
   publisher: { label: 'Original', css: null },
+  literata: { label: 'Literata', css: 'Literata,"Iowan Old Style",Georgia,serif' },
   iowan: { label: 'Iowan', css: '"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif' },
   georgia: { label: 'Georgia', css: 'Georgia,"Times New Roman",serif' },
   palatino: { label: 'Palatino', css: 'Palatino,"Palatino Linotype","Book Antiqua",serif' },
@@ -436,7 +497,11 @@ const R = { book: null, rendition: null, rec: null, loc: null, locReady: false, 
 function bookCSS() {
   const t = THEMES[settings.theme] || THEMES.white;
   const f = FONTS[settings.font]?.css;
-  return `html,body{background:${t.bg}!important;color:${t.fg}!important}
+  const fu = n => new URL('fonts/literata-latin-' + n + '.woff2', location.href).href;
+  return `@font-face{font-family:Literata;font-style:normal;font-weight:400;src:url(${fu('400-normal')}) format('woff2')}
+@font-face{font-family:Literata;font-style:italic;font-weight:400;src:url(${fu('400-italic')}) format('woff2')}
+@font-face{font-family:Literata;font-style:normal;font-weight:600 700;src:url(${fu('600-normal')}) format('woff2')}
+html,body{background:${t.bg}!important;color:${t.fg}!important}
 body{font-size:${settings.size}%!important;-webkit-text-size-adjust:none!important}
 ${f ? `body,body p,body div,body span,body li,body blockquote,body td,body dd,body dt{font-family:${f}!important}` : ''}
 body p,body div,body li,body blockquote,body dd{line-height:${settings.spacing}!important}
@@ -530,7 +595,7 @@ function closeReader() {
   $('#viewer').innerHTML = '';
   $('#reader').hidden = true; closeSheets();
   document.body.style.overflow = '';
-  document.querySelector('meta[name=theme-color]').content = '#ffffff';
+  document.querySelector('meta[name=theme-color]').content = '#1f2a5c';
   if (current === 'library') renderLibrary();
 }
 

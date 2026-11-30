@@ -1,7 +1,7 @@
 # Kitab — liseuse d'ebooks gratuits pour iPad
 
 Application web installable (PWA) au style liseuse : bibliothèque en couvertures, lecture paginée, thèmes blanc/sépia/vert/nuit/noir, polices, marges, colonnes, sommaire, marque-pages, dictionnaire et traduction par appui long sur un mot.
-Catalogues : Project Gutenberg (via Gutendex) et Wikisource (FR/EN). Import de tes propres fichiers EPUB.
+Catalogues : Project Gutenberg (via Gutendex) et Wikisource (FR/EN). Import de tes propres fichiers EPUB et PDF : les PDF sont convertis sur l'iPad en EPUB (texte remis en paragraphes, chapitres détectés, en-têtes et numéros de page retirés ; les PDF scannés gardent leurs pages en images).
 Les livres téléchargés sont stockés sur l'iPad et se lisent hors ligne.
 
 ## 1. Mettre l'app en ligne avec GitHub Pages (≈ 5 min, à faire depuis un PC)
@@ -42,6 +42,8 @@ Remplace les fichiers modifiés dans le dépôt GitHub, et change `VERSION` dans
 |---|---|
 | `index.html`, `style.css`, `app.js` | L'application |
 | `epub.min.js`, `jszip.min.js` | Moteur de lecture EPUB (epub.js 0.3.93, JSZip 3.10.1), embarqués pour le hors-ligne |
+| `pdf2epub.js`, `vendor/pdf*.js` | Conversion PDF → EPUB (pdf.js 3.11), embarquée pour le hors-ligne |
+| `fonts/` | Police Literata (titres et lecture), embarquée pour le hors-ligne |
 | `sw.js` | Service worker (fonctionnement hors ligne) |
 | `manifest.webmanifest`, `icon-*.png` | Icône et installation sur l'écran d'accueil |
 | `worker.js` | Relais optionnel pour Cloudflare (n'est pas utilisé par GitHub Pages) |

@@ -1,7 +1,9 @@
 /* Kitab service worker — keeps the app usable offline. Bump VERSION on each release. */
-const VERSION = 'kitab-v1.2.1';
+const VERSION = 'kitab-v1.3.0';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'epub.min.js', 'jszip.min.js',
-  'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+  'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'pdf2epub.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js',
+  'fonts/literata-latin-400-normal.woff2', 'fonts/literata-latin-400-italic.woff2', 'fonts/literata-latin-600-normal.woff2', 'shelf.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
