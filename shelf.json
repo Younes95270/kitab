@@ -13,6 +13,17 @@
    "size": 927478
   },
   {
+   "id": "shelf:edgar-rice-burroughs_the-gods-of-mars",
+   "file": "books/edgar-rice-burroughs_the-gods-of-mars.epub",
+   "cover": "books/covers/edgar-rice-burroughs_the-gods-of-mars.jpg",
+   "title": "The Gods of Mars",
+   "author": "Edgar Rice Burroughs",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "Barsoom 2 — John Carter returns to Mars.",
+   "size": 713304
+  },
+  {
    "id": "shelf:a-merritt_the-moon-pool",
    "file": "books/a-merritt_the-moon-pool.epub",
    "cover": "books/covers/a-merritt_the-moon-pool.jpg",
@@ -101,6 +112,17 @@
    "size": 799348
   },
   {
+   "id": "shelf:edgar-rice-burroughs_the-warlord-of-mars",
+   "file": "books/edgar-rice-burroughs_the-warlord-of-mars.epub",
+   "cover": "books/covers/edgar-rice-burroughs_the-warlord-of-mars.jpg",
+   "title": "The Warlord of Mars",
+   "author": "Edgar Rice Burroughs",
+   "lang": "en",
+   "category": "Fantasy",
+   "blurb": "Barsoom 3 — the end of the first trilogy.",
+   "size": 603614
+  },
+  {
    "id": "shelf:william-morris_the-well-at-the-worlds-end",
    "file": "books/william-morris_the-well-at-the-worlds-end.epub",
    "cover": "books/covers/william-morris_the-well-at-the-worlds-end.jpg",
@@ -145,6 +167,17 @@
    "size": 1121267
   },
   {
+   "id": "shelf:arthur-schopenhauer_counsels-and-maxims",
+   "file": "books/arthur-schopenhauer_counsels-and-maxims.epub",
+   "cover": "books/covers/arthur-schopenhauer_counsels-and-maxims.jpg",
+   "title": "Counsels and Maxims",
+   "author": "Arthur Schopenhauer",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Practical rules for happiness, self-reliance and dealing with others.",
+   "size": 152480
+  },
+  {
    "id": "shelf:seneca_dialogues_aubrey-stewart",
    "file": "books/seneca_dialogues_aubrey-stewart.epub",
    "cover": "books/covers/seneca_dialogues_aubrey-stewart.jpg",
@@ -154,6 +187,17 @@
    "category": "Personal growth",
    "blurb": "Includes On the Shortness of Life and On Anger.",
    "size": 1135427
+  },
+  {
+   "id": "shelf:plato_dialogues_benjamin-jowett",
+   "file": "books/plato_dialogues_benjamin-jowett.epub",
+   "cover": "books/covers/plato_dialogues_benjamin-jowett.jpg",
+   "title": "Dialogues",
+   "author": "Plato",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "Socrates on justice, courage, love and the good life.",
+   "size": 2957546
   },
   {
    "id": "shelf:ralph-waldo-emerson_essays",
@@ -200,6 +244,17 @@
    "size": 502443
   },
   {
+   "id": "shelf:booker-t-washington_up-from-slavery",
+   "file": "books/booker-t-washington_up-from-slavery.epub",
+   "cover": "books/covers/booker-t-washington_up-from-slavery.jpg",
+   "title": "Up from Slavery",
+   "author": "Booker T. Washington",
+   "lang": "en",
+   "category": "Personal growth",
+   "blurb": "From slavery to founding a university: resilience and work.",
+   "size": 655155
+  },
+  {
    "id": "shelf:henry-david-thoreau_walden",
    "file": "books/henry-david-thoreau_walden.epub",
    "cover": "books/covers/henry-david-thoreau_walden.jpg",
@@ -233,6 +288,28 @@
    "size": 606722
   },
   {
+   "id": "shelf:henry-ford_my-life-and-work",
+   "file": "books/henry-ford_my-life-and-work.epub",
+   "cover": "books/covers/henry-ford_my-life-and-work.jpg",
+   "title": "My Life and Work",
+   "author": "Henry Ford",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "Mass production, factory organisation and management, by Ford himself.",
+   "size": 254038
+  },
+  {
+   "id": "shelf:carl-von-clausewitz_on-war-volume-1",
+   "file": "books/carl-von-clausewitz_on-war-volume-1.epub",
+   "cover": "books/covers/carl-von-clausewitz_on-war-volume-1.jpg",
+   "title": "On War — Volume I",
+   "author": "Carl von Clausewitz",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "Strategy, friction and decision — Books I–IV (volume 1 of 3).",
+   "size": 305185
+  },
+  {
    "id": "shelf:niccolo-machiavelli_the-prince_w-k-marriott",
    "file": "books/niccolo-machiavelli_the-prince_w-k-marriott.epub",
    "cover": "books/covers/niccolo-machiavelli_the-prince_w-k-marriott.jpg",
@@ -242,6 +319,17 @@
    "category": "Business",
    "blurb": "The classic handbook of power and leadership.",
    "size": 458888
+  },
+  {
+   "id": "shelf:frederick-winslow-taylor_the-principles-of-scientific-management",
+   "file": "books/frederick-winslow-taylor_the-principles-of-scientific-management.epub",
+   "cover": "books/covers/frederick-winslow-taylor_the-principles-of-scientific-management.jpg",
+   "title": "The Principles of Scientific Management",
+   "author": "Frederick Winslow Taylor",
+   "lang": "en",
+   "category": "Business",
+   "blurb": "The founding text of shop-floor work organisation.",
+   "size": 134431
   },
   {
    "id": "shelf:p-t-barnum_struggles-and-triumphs",
@@ -299,6 +387,17 @@
    "size": 747587
   },
   {
+   "id": "shelf:john-dewey_human-nature-and-conduct",
+   "file": "books/john-dewey_human-nature-and-conduct.epub",
+   "cover": "books/covers/john-dewey_human-nature-and-conduct.jpg",
+   "title": "Human Nature and Conduct",
+   "author": "John Dewey",
+   "lang": "en",
+   "category": "Psychology",
+   "blurb": "How habits shape who we are — and how to change them.",
+   "size": 842249
+  },
+  {
    "id": "shelf:william-james_pragmatism",
    "file": "books/william-james_pragmatism.epub",
    "cover": "books/covers/william-james_pragmatism.jpg",
@@ -354,6 +453,17 @@
    "size": 1647616
   },
   {
+   "id": "shelf:fyodor-dostoevsky_crime-and-punishment_constance-garnett",
+   "file": "books/fyodor-dostoevsky_crime-and-punishment_constance-garnett.epub",
+   "cover": "books/covers/fyodor-dostoevsky_crime-and-punishment_constance-garnett.jpg",
+   "title": "Crime and Punishment",
+   "author": "Fyodor Dostoevsky",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "A crime, a conscience, and St Petersburg.",
+   "size": 1214960
+  },
+  {
    "id": "shelf:bram-stoker_dracula",
    "file": "books/bram-stoker_dracula.epub",
    "cover": "books/covers/bram-stoker_dracula.jpg",
@@ -398,6 +508,17 @@
    "size": 538694
   },
   {
+   "id": "shelf:oscar-wilde_the-picture-of-dorian-gray",
+   "file": "books/oscar-wilde_the-picture-of-dorian-gray.epub",
+   "cover": "books/covers/oscar-wilde_the-picture-of-dorian-gray.jpg",
+   "title": "The Picture of Dorian Gray",
+   "author": "Oscar Wilde",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Eternal youth, and the portrait that pays for it.",
+   "size": 632780
+  },
+  {
    "id": "shelf:jane-austen_pride-and-prejudice",
    "file": "books/jane-austen_pride-and-prejudice.epub",
    "cover": "books/covers/jane-austen_pride-and-prejudice.jpg",
@@ -429,6 +550,17 @@
    "category": "Classics",
    "blurb": "Pirates, a map and Long John Silver.",
    "size": 719655
+  },
+  {
+   "id": "shelf:leo-tolstoy_war-and-peace_louise-maude_aylmer-maude",
+   "file": "books/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude.epub",
+   "cover": "books/covers/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude.jpg",
+   "title": "War and Peace",
+   "author": "Leo Tolstoy",
+   "lang": "en",
+   "category": "Classics",
+   "blurb": "Russia in the Napoleonic wars. Very long.",
+   "size": 2411986
   }
  ]
 }
