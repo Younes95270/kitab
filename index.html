@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitab</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kitab">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.2 4.6l3.8-1 3 15.4-3.8 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mark-on" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+  <!-- LIBRARY -->
+  <main id="view-library" class="view">
+    <header class="vhead">
+      <h1>Library</h1>
+      <div class="vtools">
+        <select id="lib-filter" aria-label="Filter">
+          <option value="all">All</option>
+          <option value="reading">Reading</option>
+          <option value="new">Not started</option>
+          <option value="finished">Finished</option>
+        </select>
+        <select id="lib-sort" aria-label="Sort">
+          <option value="recent">Recent</option>
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+        </select>
+        <label class="btn ghost" for="file-import"><svg><use href="#i-plus"/></svg>Import</label>
+      </div>
+    </header>
+    <section id="lib-grid" class="grid" aria-live="polite"></section>
+    <section id="lib-empty" class="empty" hidden>
+      <div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2>Your library is empty</h2>
+      <p>Find free classics in the store, or import EPUB files from the Files app.</p>
+      <div class="row">
+        <button class="btn" data-go="store">Browse free books</button>
+        <label class="btn ghost" for="file-import">Import EPUB</label>
+      </div>
+    </section>
+  </main>
+
+  <!-- STORE -->
+  <main id="view-store" class="view" hidden>
+    <header class="vhead">
+      <h1>Free books</h1>
+    </header>
+    <form id="store-form" class="search" autocomplete="off">
+      <input id="store-q" type="search" placeholder="Title or author — e.g. Hugo, Austen, Le Comte de Monte-Cristo" enterkeyhint="search">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="filters">
+      <div class="seg" id="store-source" role="tablist">
+        <button data-v="gutenberg">Project Gutenberg</button>
+        <button data-v="wikisource">Wikisource</button>
+      </div>
+      <div class="chips" id="store-lang">
+        <button data-v="fr">Français</button>
+        <button data-v="en">English</button>
+      </div>
+    </div>
+    <p id="store-status" class="status"></p>
+    <ul id="store-list" class="results"></ul>
+    <div class="center"><button id="store-more" class="btn ghost" hidden>Load more</button></div>
+  </main>
+
+  <!-- SETTINGS -->
+  <main id="view-settings" class="view" hidden>
+    <header class="vhead"><h1>Settings</h1></header>
+    <div class="form">
+      <section class="card-s">
+        <h2>Dictionary &amp; translation</h2>
+        <label class="field">Translate words into
+          <select id="set-translate">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="ro">Română</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+        <p class="hint">Long-press a word while reading. Definitions come from Wiktionary (French) and Free Dictionary (English), translations from MyMemory. Needs an internet connection.</p>
+      </section>
+      <section class="card-s">
+        <h2>Download proxy <span class="opt">optional</span></h2>
+        <p class="hint">Some sites refuse downloads made from a web app. If a download fails, deploy the small proxy from <code>worker.js</code> (free Cloudflare Worker, see README) and paste its address here.</p>
+        <label class="field">Proxy URL
+          <input id="set-proxy" type="url" inputmode="url" placeholder="https://kitab-proxy.yourname.workers.dev" autocapitalize="off" spellcheck="false">
+        </label>
+        <div class="row"><button class="btn ghost" id="set-proxy-test" type="button">Test</button><span id="set-proxy-msg" class="hint"></span></div>
+      </section>
+      <section class="card-s">
+        <h2>Storage</h2>
+        <p id="set-storage" class="hint">—</p>
+        <div class="row"><button class="btn ghost" id="set-persist" type="button">Keep books safe on this iPad</button></div>
+        <p class="hint">Books are stored on this device only. Safari may clear the data of web apps that are not on the Home Screen — add Kitab to your Home Screen.</p>
+      </section>
+      <section class="card-s">
+        <h2>About</h2>
+        <p class="hint">Kitab <span id="set-version"></span> — a reader for free and public-domain ebooks. Sources: Project Gutenberg (via Gutendex), Wikisource (via WS Export).</p>
+      </section>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button data-go="library"><svg><use href="#i-books"/></svg><span>Library</span></button>
+    <button data-go="store"><svg><use href="#i-store"/></svg><span>Store</span></button>
+    <button data-go="settings"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
+  </nav>
+</div>
+
+<!-- READER -->
+<section id="reader" hidden data-theme="white">
+  <div class="r-head"><span id="r-head-title"></span></div>
+  <div id="viewer-wrap"><div id="viewer"></div></div>
+  <div class="r-foot"><span id="r-chapter"></span><span id="r-pos"></span></div>
+
+  <div id="r-top" class="r-bar">
+    <button class="ib" id="r-back" aria-label="Back to library"><svg><use href="#i-back"/></svg></button>
+    <div id="r-title" class="r-title"></div>
+    <button class="ib" id="r-toc" aria-label="Contents"><svg><use href="#i-toc"/></svg></button>
+    <button class="ib" id="r-aa" aria-label="Display settings"><span class="aa">Aa</span></button>
+    <button class="ib" id="r-mark" aria-label="Bookmark"><svg><use href="#i-mark"/></svg></button>
+  </div>
+  <div id="r-bottom" class="r-bar">
+    <input id="r-slider" type="range" min="0" max="1000" value="0" aria-label="Position in book">
+    <div id="r-slabel" class="hint"></div>
+  </div>
+
+  <aside id="sheet-aa" class="sheet" hidden>
+    <div class="sh-row">
+      <span class="sh-lab">Size</span>
+      <div class="stepper"><button id="aa-minus" aria-label="Smaller text">A</button><output id="aa-size">100%</output><button id="aa-plus" aria-label="Larger text" class="big">A</button></div>
+    </div>
+    <div class="sh-row"><span class="sh-lab">Font</span><div class="seg wrap" id="aa-font"></div></div>
+    <div class="sh-row"><span class="sh-lab">Theme</span><div class="swatches" id="aa-theme"></div></div>
+    <div class="sh-row"><span class="sh-lab">Spacing</span><div class="seg" id="aa-spacing"></div></div>
+    <div class="sh-row"><span class="sh-lab">Margins</span><div class="seg" id="aa-margin"></div></div>
+    <div class="sh-row"><span class="sh-lab">Columns</span><div class="seg" id="aa-columns"></div></div>
+  </aside>
+
+  <aside id="panel-toc" class="panel" hidden>
+    <div class="p-head">
+      <div class="seg" id="toc-tabs"><button data-v="toc" class="on">Contents</button><button data-v="marks">Bookmarks</button></div>
+      <button class="ib" id="toc-close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="toc-body" class="p-body"></div>
+  </aside>
+
+  <aside id="sheet-dict" class="sheet dict" hidden>
+    <div class="d-head">
+      <h3 id="d-word"></h3>
+      <button class="ib" id="d-close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="d-body" class="d-body"></div>
+  </aside>
+</section>
+
+<!-- shared overlays -->
+<div id="scrim" hidden></div>
+<aside id="sheet-menu" class="sheet menu" hidden></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="file-import" type="file" accept=".epub,application/epub+zip" multiple hidden>
+
+<script src="jszip.min.js"></script>
+<script src="epub.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
