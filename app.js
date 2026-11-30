@@ -1,7 +1,7 @@
 /* Kitab — free ebook reader (PWA). No build step; epub.js + JSZip loaded before this file. */
 {
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.2.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -483,10 +483,19 @@ async function openBook(id) {
     document.body.style.overflow = 'hidden';
 
     const book = ePub(buf);
+    // iPad Safari ignores touch listeners inside a script-less sandboxed iframe, so the frame
+    // must allow scripts; strip any script the book itself carries before it is rendered.
+    book.spine.hooks.serialize.register((output, section) => {
+      section.output = String(output)
+        .replace(/<script\b[\s\S]*?<\/script\s*>/gi, '')
+        .replace(/<script\b[^>]*\/>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+    });
     R.book = book; R.rec = rec; R.loc = null; R.locReady = false; R.toc = [];
     const rendition = book.renderTo('viewer', {
       width: '100%', height: '100%', flow: 'paginated', manager: 'default',
-      spread: settings.columns === 'single' ? 'none' : 'auto', minSpreadWidth: 900, allowScriptedContent: false
+      spread: settings.columns === 'single' ? 'none' : 'auto', minSpreadWidth: 900, allowScriptedContent: true
     });
     R.rendition = rendition;
     rendition.hooks.content.register(onContent);
