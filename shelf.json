@@ -112,15 +112,15 @@
    "size": 942976
   },
   {
-   "id": "shelf:h-g-wells_the-time-machine",
-   "file": "books/h-g-wells_the-time-machine.epub",
-   "cover": "books/covers/h-g-wells_the-time-machine.jpg",
-   "title": "The Time Machine",
+   "id": "shelf:h-g-wells_la-machine-a-explorer-le-temps",
+   "file": "books/h-g-wells_la-machine-a-explorer-le-temps.epub",
+   "cover": "books/covers/h-g-wells_la-machine-a-explorer-le-temps.jpg",
+   "title": "La Machine à explorer le temps",
    "author": "H. G. Wells",
-   "lang": "en",
+   "lang": "fr",
    "category": "Fantasy",
-   "blurb": "The first great time-travel story.",
-   "size": 534888
+   "blurb": "La première grande histoire de voyage dans le temps.",
+   "size": 181650
   },
   {
    "id": "shelf:david-lindsay_a-voyage-to-arcturus",
@@ -134,15 +134,15 @@
    "size": 830430
   },
   {
-   "id": "shelf:h-g-wells_the-war-of-the-worlds",
-   "file": "books/h-g-wells_the-war-of-the-worlds.epub",
-   "cover": "books/covers/h-g-wells_the-war-of-the-worlds.jpg",
-   "title": "The War of the Worlds",
+   "id": "shelf:h-g-wells_la-guerre-des-mondes",
+   "file": "books/h-g-wells_la-guerre-des-mondes.epub",
+   "cover": "books/covers/h-g-wells_la-guerre-des-mondes.jpg",
+   "title": "La Guerre des mondes",
    "author": "H. G. Wells",
-   "lang": "en",
+   "lang": "fr",
    "category": "Fantasy",
-   "blurb": "The Martian invasion of England.",
-   "size": 799348
+   "blurb": "Les Martiens envahissent l’Angleterre.",
+   "size": 256473
   },
   {
    "id": "shelf:edgar-rice-burroughs_the-warlord-of-mars",
@@ -189,48 +189,48 @@
    "size": 901639
   },
   {
-   "id": "shelf:boethius_the-consolation-of-philosophy_h-r-james",
-   "file": "books/boethius_the-consolation-of-philosophy_h-r-james.epub",
-   "cover": "books/covers/boethius_the-consolation-of-philosophy_h-r-james.jpg",
-   "title": "The Consolation of Philosophy",
-   "author": "Boethius",
-   "lang": "en",
+   "id": "shelf:boece_la-consolation-de-la-philosophie",
+   "file": "books/boece_la-consolation-de-la-philosophie.epub",
+   "cover": "books/covers/boece_la-consolation-de-la-philosophie.jpg",
+   "title": "La Consolation de la philosophie",
+   "author": "Boèce",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "Written in prison: how to stay steady when fortune turns.",
-   "size": 1121267
+   "blurb": "Écrit en prison : comment rester ferme quand la fortune tourne.",
+   "size": 236328
   },
   {
-   "id": "shelf:arthur-schopenhauer_counsels-and-maxims",
-   "file": "books/arthur-schopenhauer_counsels-and-maxims.epub",
-   "cover": "books/covers/arthur-schopenhauer_counsels-and-maxims.jpg",
-   "title": "Counsels and Maxims",
+   "id": "shelf:arthur-schopenhauer_aphorismes-sur-la-sagesse-dans-la-vie",
+   "file": "books/arthur-schopenhauer_aphorismes-sur-la-sagesse-dans-la-vie.epub",
+   "cover": "books/covers/arthur-schopenhauer_aphorismes-sur-la-sagesse-dans-la-vie.jpg",
+   "title": "Aphorismes sur la sagesse dans la vie",
    "author": "Arthur Schopenhauer",
-   "lang": "en",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "Practical rules for happiness, self-reliance and dealing with others.",
-   "size": 152480
+   "blurb": "Règles pratiques pour le bonheur, l’indépendance et les autres.",
+   "size": 300291
   },
   {
-   "id": "shelf:seneca_dialogues_aubrey-stewart",
-   "file": "books/seneca_dialogues_aubrey-stewart.epub",
-   "cover": "books/covers/seneca_dialogues_aubrey-stewart.jpg",
-   "title": "Dialogues",
-   "author": "Seneca",
-   "lang": "en",
+   "id": "shelf:seneque_de-la-brievete-de-la-vie",
+   "file": "books/seneque_de-la-brievete-de-la-vie.epub",
+   "cover": "books/covers/seneque_de-la-brievete-de-la-vie.jpg",
+   "title": "De la brièveté de la vie",
+   "author": "Sénèque",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "Includes On the Shortness of Life and On Anger.",
-   "size": 1135427
+   "blurb": "Trois dialogues : De la brièveté de la vie, De la tranquillité de l’âme, De la vie heureuse.",
+   "size": 168946
   },
   {
-   "id": "shelf:plato_dialogues_benjamin-jowett",
-   "file": "books/plato_dialogues_benjamin-jowett.epub",
-   "cover": "books/covers/plato_dialogues_benjamin-jowett.jpg",
+   "id": "shelf:platon_dialogues",
+   "file": "books/platon_dialogues.epub",
+   "cover": "books/covers/platon_dialogues.jpg",
    "title": "Dialogues",
-   "author": "Plato",
-   "lang": "en",
+   "author": "Platon",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "Socrates on justice, courage, love and the good life.",
-   "size": 2957546
+   "blurb": "Apologie de Socrate, Criton, Phédon et Le Banquet : Socrate face à la mort, et sur l’amour.",
+   "size": 221223
   },
   {
    "id": "shelf:ralph-waldo-emerson_essays",
@@ -244,37 +244,37 @@
    "size": 929893
   },
   {
-   "id": "shelf:marcus-aurelius_meditations_george-long",
-   "file": "books/marcus-aurelius_meditations_george-long.epub",
-   "cover": "books/covers/marcus-aurelius_meditations_george-long.jpg",
-   "title": "Meditations",
-   "author": "Marcus Aurelius",
-   "lang": "en",
+   "id": "shelf:marc-aurele_pensees",
+   "file": "books/marc-aurele_pensees.epub",
+   "cover": "books/covers/marc-aurele_pensees.jpg",
+   "title": "Pensées",
+   "author": "Marc Aurèle",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "A Roman emperor’s private notes on self-mastery.",
-   "size": 732638
+   "blurb": "Les notes intimes d’un empereur romain sur la maîtrise de soi.",
+   "size": 189829
   },
   {
-   "id": "shelf:seneca_moral-letters-to-lucilius_richard-m-gummere",
-   "file": "books/seneca_moral-letters-to-lucilius_richard-m-gummere.epub",
-   "cover": "books/covers/seneca_moral-letters-to-lucilius_richard-m-gummere.jpg",
-   "title": "Moral Letters to Lucilius",
-   "author": "Seneca",
-   "lang": "en",
+   "id": "shelf:seneque_lettres-a-lucilius",
+   "file": "books/seneque_lettres-a-lucilius.epub",
+   "cover": "books/covers/seneque_lettres-a-lucilius.jpg",
+   "title": "Lettres à Lucilius",
+   "author": "Sénèque",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "124 letters of practical advice on how to live.",
-   "size": 1070760
+   "blurb": "124 lettres de conseils pratiques pour bien vivre.",
+   "size": 629389
   },
   {
-   "id": "shelf:epictetus_short-works_george-long",
-   "file": "books/epictetus_short-works_george-long.epub",
-   "cover": "books/covers/epictetus_short-works_george-long.jpg",
-   "title": "Short Works",
-   "author": "Epictetus",
-   "lang": "en",
+   "id": "shelf:epictete_manuel-depictete",
+   "file": "books/epictete_manuel-depictete.epub",
+   "cover": "books/covers/epictete_manuel-depictete.jpg",
+   "title": "Manuel d’Épictète",
+   "author": "Épictète",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "The Enchiridion: the Stoic handbook, short and sharp.",
-   "size": 502443
+   "blurb": "Le manuel stoïcien, court et tranchant, avec des extraits des Entretiens.",
+   "size": 225150
   },
   {
    "id": "shelf:booker-t-washington_up-from-slavery",
@@ -288,15 +288,15 @@
    "size": 655155
   },
   {
-   "id": "shelf:henry-david-thoreau_walden",
-   "file": "books/henry-david-thoreau_walden.epub",
-   "cover": "books/covers/henry-david-thoreau_walden.jpg",
-   "title": "Walden",
+   "id": "shelf:henry-david-thoreau_walden-ou-la-vie-dans-les-bois",
+   "file": "books/henry-david-thoreau_walden-ou-la-vie-dans-les-bois.epub",
+   "cover": "books/covers/henry-david-thoreau_walden-ou-la-vie-dans-les-bois.jpg",
+   "title": "Walden ou la vie dans les bois",
    "author": "Henry David Thoreau",
-   "lang": "en",
+   "lang": "fr",
    "category": "Personal growth",
-   "blurb": "Two years living simply by a pond — on freedom and essentials.",
-   "size": 995063
+   "blurb": "Deux ans à vivre simplement au bord d’un étang : liberté et essentiel.",
+   "size": 403079
   },
   {
    "id": "shelf:p-t-barnum_the-art-of-money-getting",
@@ -332,26 +332,26 @@
    "size": 254038
   },
   {
-   "id": "shelf:carl-von-clausewitz_on-war-volume-1",
-   "file": "books/carl-von-clausewitz_on-war-volume-1.epub",
-   "cover": "books/covers/carl-von-clausewitz_on-war-volume-1.jpg",
-   "title": "On War — Volume I",
+   "id": "shelf:carl-von-clausewitz_theorie-de-la-grande-guerre",
+   "file": "books/carl-von-clausewitz_theorie-de-la-grande-guerre.epub",
+   "cover": "books/covers/carl-von-clausewitz_theorie-de-la-grande-guerre.jpg",
+   "title": "Théorie de la grande guerre",
    "author": "Carl von Clausewitz",
-   "lang": "en",
+   "lang": "fr",
    "category": "Business",
-   "blurb": "Strategy, friction and decision — Books I–IV (volume 1 of 3).",
-   "size": 305185
+   "blurb": "De la guerre : stratégie, friction et décision. Les huit livres.",
+   "size": 866033
   },
   {
-   "id": "shelf:niccolo-machiavelli_the-prince_w-k-marriott",
-   "file": "books/niccolo-machiavelli_the-prince_w-k-marriott.epub",
-   "cover": "books/covers/niccolo-machiavelli_the-prince_w-k-marriott.jpg",
-   "title": "The Prince",
-   "author": "Niccolò Machiavelli",
-   "lang": "en",
+   "id": "shelf:nicolas-machiavel_le-prince",
+   "file": "books/nicolas-machiavel_le-prince.epub",
+   "cover": "books/covers/nicolas-machiavel_le-prince.jpg",
+   "title": "Le Prince",
+   "author": "Nicolas Machiavel",
+   "lang": "fr",
    "category": "Business",
-   "blurb": "The classic handbook of power and leadership.",
-   "size": 458888
+   "blurb": "Le manuel classique du pouvoir et du commandement.",
+   "size": 152081
   },
   {
    "id": "shelf:frederick-winslow-taylor_the-principles-of-scientific-management",
@@ -387,37 +387,37 @@
    "size": 710670
   },
   {
-   "id": "shelf:adam-smith_the-wealth-of-nations",
-   "file": "books/adam-smith_the-wealth-of-nations.epub",
-   "cover": "books/covers/adam-smith_the-wealth-of-nations.jpg",
-   "title": "The Wealth of Nations",
+   "id": "shelf:adam-smith_la-richesse-des-nations",
+   "file": "books/adam-smith_la-richesse-des-nations.epub",
+   "cover": "books/covers/adam-smith_la-richesse-des-nations.jpg",
+   "title": "La Richesse des nations",
    "author": "Adam Smith",
-   "lang": "en",
+   "lang": "fr",
    "category": "Business",
-   "blurb": "The founding book of economics. Long.",
-   "size": 1349307
+   "blurb": "Le livre fondateur de l’économie. Long.",
+   "size": 1004082
   },
   {
-   "id": "shelf:friedrich-nietzsche_beyond-good-and-evil_helen-zimmern",
-   "file": "books/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern.epub",
-   "cover": "books/covers/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern.jpg",
-   "title": "Beyond Good and Evil",
+   "id": "shelf:friedrich-nietzsche_par-dela-le-bien-et-le-mal",
+   "file": "books/friedrich-nietzsche_par-dela-le-bien-et-le-mal.epub",
+   "cover": "books/covers/friedrich-nietzsche_par-dela-le-bien-et-le-mal.jpg",
+   "title": "Par delà le bien et le mal",
    "author": "Friedrich Nietzsche",
-   "lang": "en",
+   "lang": "fr",
    "category": "Psychology",
-   "blurb": "Nietzsche on the hidden motives behind our values.",
-   "size": 705390
+   "blurb": "Nietzsche sur les motifs cachés derrière nos valeurs.",
+   "size": 256379
   },
   {
-   "id": "shelf:gustave-le-bon_the-crowd_t-fisher-unwin-ltd",
-   "file": "books/gustave-le-bon_the-crowd_t-fisher-unwin-ltd.epub",
-   "cover": "books/covers/gustave-le-bon_the-crowd_t-fisher-unwin-ltd.jpg",
-   "title": "The Crowd",
+   "id": "shelf:gustave-le-bon_psychologie-des-foules",
+   "file": "books/gustave-le-bon_psychologie-des-foules.epub",
+   "cover": "books/covers/gustave-le-bon_psychologie-des-foules.jpg",
+   "title": "Psychologie des foules",
    "author": "Gustave Le Bon",
-   "lang": "en",
+   "lang": "fr",
    "category": "Psychology",
-   "blurb": "How crowds think, and how they are led.",
-   "size": 747587
+   "blurb": "Comment pensent les foules, et comment on les mène — le texte original.",
+   "size": 179023
   },
   {
    "id": "shelf:john-dewey_human-nature-and-conduct",
@@ -442,15 +442,15 @@
    "size": 728827
   },
   {
-   "id": "shelf:friedrich-nietzsche_thus-spake-zarathustra_thomas-common",
-   "file": "books/friedrich-nietzsche_thus-spake-zarathustra_thomas-common.epub",
-   "cover": "books/covers/friedrich-nietzsche_thus-spake-zarathustra_thomas-common.jpg",
-   "title": "Thus Spake Zarathustra",
+   "id": "shelf:friedrich-nietzsche_ainsi-parlait-zarathoustra",
+   "file": "books/friedrich-nietzsche_ainsi-parlait-zarathoustra.epub",
+   "cover": "books/covers/friedrich-nietzsche_ainsi-parlait-zarathoustra.jpg",
+   "title": "Ainsi parlait Zarathoustra",
    "author": "Friedrich Nietzsche",
-   "lang": "en",
+   "lang": "fr",
    "category": "Psychology",
-   "blurb": "Nietzsche’s poetic call to overcome yourself.",
-   "size": 698387
+   "blurb": "L’appel poétique de Nietzsche à se dépasser soi-même.",
+   "size": 378472
   },
   {
    "id": "shelf:william-james_the-varieties-of-religious-experience",
@@ -464,37 +464,37 @@
    "size": 964789
   },
   {
-   "id": "shelf:arthur-conan-doyle_the-adventures-of-sherlock-holmes",
-   "file": "books/arthur-conan-doyle_the-adventures-of-sherlock-holmes.epub",
-   "cover": "books/covers/arthur-conan-doyle_the-adventures-of-sherlock-holmes.jpg",
-   "title": "The Adventures of Sherlock Holmes",
+   "id": "shelf:arthur-conan-doyle_les-aventures-de-sherlock-holmes",
+   "file": "books/arthur-conan-doyle_les-aventures-de-sherlock-holmes.epub",
+   "cover": "books/covers/arthur-conan-doyle_les-aventures-de-sherlock-holmes.jpg",
+   "title": "Les Aventures de Sherlock Holmes",
    "author": "Arthur Conan Doyle",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Twelve cases of the great detective.",
-   "size": 740797
+   "blurb": "Six enquêtes : L’Escarboucle bleue, La Bande mouchetée, Les Hêtres pourpres…",
+   "size": 211418
   },
   {
-   "id": "shelf:alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall",
-   "file": "books/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.epub",
-   "cover": "books/covers/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.jpg",
-   "title": "The Count of Monte Cristo",
+   "id": "shelf:alexandre-dumas_le-comte-de-monte-cristo",
+   "file": "books/alexandre-dumas_le-comte-de-monte-cristo.epub",
+   "cover": "books/covers/alexandre-dumas_le-comte-de-monte-cristo.jpg",
+   "title": "Le Comte de Monte-Cristo",
    "author": "Alexandre Dumas",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Betrayal, escape, treasure and revenge. Long.",
-   "size": 1647616
+   "blurb": "Trahison, évasion, trésor et vengeance — le texte original. Long.",
+   "size": 1300573
   },
   {
-   "id": "shelf:fyodor-dostoevsky_crime-and-punishment_constance-garnett",
-   "file": "books/fyodor-dostoevsky_crime-and-punishment_constance-garnett.epub",
-   "cover": "books/covers/fyodor-dostoevsky_crime-and-punishment_constance-garnett.jpg",
-   "title": "Crime and Punishment",
-   "author": "Fyodor Dostoevsky",
-   "lang": "en",
+   "id": "shelf:fedor-dostoievski_crime-et-chatiment",
+   "file": "books/fedor-dostoievski_crime-et-chatiment.epub",
+   "cover": "books/covers/fedor-dostoievski_crime-et-chatiment.jpg",
+   "title": "Crime et Châtiment",
+   "author": "Fédor Dostoïevski",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "A crime, a conscience, and St Petersburg.",
-   "size": 1214960
+   "blurb": "Raskolnikov, un meurtre, et une conscience qui ne lâche pas prise, dans le Saint-Pétersbourg des bas-fonds.",
+   "size": 581584
   },
   {
    "id": "shelf:bram-stoker_dracula",
@@ -513,10 +513,10 @@
    "cover": "books/covers/mary-shelley_frankenstein.jpg",
    "title": "Frankenstein",
    "author": "Mary Shelley",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "The first science-fiction novel.",
-   "size": 684271
+   "blurb": "Le premier roman de science-fiction, dans sa traduction de 1821.",
+   "size": 286012
   },
   {
    "id": "shelf:f-scott-fitzgerald_the-great-gatsby",
@@ -530,70 +530,70 @@
    "size": 441924
   },
   {
-   "id": "shelf:arthur-conan-doyle_the-hound-of-the-baskervilles",
-   "file": "books/arthur-conan-doyle_the-hound-of-the-baskervilles.epub",
-   "cover": "books/covers/arthur-conan-doyle_the-hound-of-the-baskervilles.jpg",
-   "title": "The Hound of the Baskervilles",
+   "id": "shelf:arthur-conan-doyle_le-chien-des-baskerville",
+   "file": "books/arthur-conan-doyle_le-chien-des-baskerville.epub",
+   "cover": "books/covers/arthur-conan-doyle_le-chien-des-baskerville.jpg",
+   "title": "Le Chien des Baskerville",
    "author": "Arthur Conan Doyle",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Holmes’s most famous case, on the moors.",
-   "size": 538694
+   "blurb": "L’affaire la plus célèbre de Holmes, sur la lande.",
+   "size": 236502
   },
   {
-   "id": "shelf:oscar-wilde_the-picture-of-dorian-gray",
-   "file": "books/oscar-wilde_the-picture-of-dorian-gray.epub",
-   "cover": "books/covers/oscar-wilde_the-picture-of-dorian-gray.jpg",
-   "title": "The Picture of Dorian Gray",
+   "id": "shelf:oscar-wilde_le-portrait-de-dorian-gray",
+   "file": "books/oscar-wilde_le-portrait-de-dorian-gray.epub",
+   "cover": "books/covers/oscar-wilde_le-portrait-de-dorian-gray.jpg",
+   "title": "Le Portrait de Dorian Gray",
    "author": "Oscar Wilde",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Eternal youth, and the portrait that pays for it.",
-   "size": 632780
+   "blurb": "La jeunesse éternelle, et le portrait qui en paie le prix.",
+   "size": 325145
   },
   {
-   "id": "shelf:jane-austen_pride-and-prejudice",
-   "file": "books/jane-austen_pride-and-prejudice.epub",
-   "cover": "books/covers/jane-austen_pride-and-prejudice.jpg",
-   "title": "Pride and Prejudice",
+   "id": "shelf:jane-austen_orgueil-et-prevention",
+   "file": "books/jane-austen_orgueil-et-prevention.epub",
+   "cover": "books/covers/jane-austen_orgueil-et-prevention.jpg",
+   "title": "Orgueil et Prévention",
    "author": "Jane Austen",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Elizabeth Bennet, Mr Darcy and the art of first impressions.",
-   "size": 829118
+   "blurb": "Elizabeth Bennet et Mr Darcy — Orgueil et préjugés, dans la première traduction française (1822).",
+   "size": 432713
   },
   {
-   "id": "shelf:alexandre-dumas_the-three-musketeers_william-robson",
-   "file": "books/alexandre-dumas_the-three-musketeers_william-robson.epub",
-   "cover": "books/covers/alexandre-dumas_the-three-musketeers_william-robson.jpg",
-   "title": "The Three Musketeers",
+   "id": "shelf:alexandre-dumas_les-trois-mousquetaires",
+   "file": "books/alexandre-dumas_les-trois-mousquetaires.epub",
+   "cover": "books/covers/alexandre-dumas_les-trois-mousquetaires.jpg",
+   "title": "Les Trois Mousquetaires",
    "author": "Alexandre Dumas",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "D’Artagnan and the musketeers — cloak and sword.",
-   "size": 1115993
+   "blurb": "D’Artagnan, Athos, Porthos et Aramis — le texte original.",
+   "size": 657747
   },
   {
-   "id": "shelf:robert-louis-stevenson_treasure-island",
-   "file": "books/robert-louis-stevenson_treasure-island.epub",
-   "cover": "books/covers/robert-louis-stevenson_treasure-island.jpg",
-   "title": "Treasure Island",
+   "id": "shelf:robert-louis-stevenson_lile-au-tresor",
+   "file": "books/robert-louis-stevenson_lile-au-tresor.epub",
+   "cover": "books/covers/robert-louis-stevenson_lile-au-tresor.jpg",
+   "title": "L’Île au trésor",
    "author": "Robert Louis Stevenson",
-   "lang": "en",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Pirates, a map and Long John Silver.",
-   "size": 719655
+   "blurb": "Des pirates, une carte et Long John Silver. Édition Hetzel.",
+   "size": 291525
   },
   {
-   "id": "shelf:leo-tolstoy_war-and-peace_louise-maude_aylmer-maude",
-   "file": "books/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude.epub",
-   "cover": "books/covers/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude.jpg",
-   "title": "War and Peace",
-   "author": "Leo Tolstoy",
-   "lang": "en",
+   "id": "shelf:leon-tolstoi_la-guerre-et-la-paix",
+   "file": "books/leon-tolstoi_la-guerre-et-la-paix.epub",
+   "cover": "books/covers/leon-tolstoi_la-guerre-et-la-paix.jpg",
+   "title": "La Guerre et la Paix",
+   "author": "Léon Tolstoï",
+   "lang": "fr",
    "category": "Classics",
-   "blurb": "Russia in the Napoleonic wars. Very long.",
-   "size": 2411986
+   "blurb": "La Russie face à Napoléon, à travers quelques familles. Très long.",
+   "size": 1199070
   },
   {
    "id": "shelf:ibn-tufayl_hayy-ben-yaqdhan",

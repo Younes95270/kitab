@@ -1,5 +1,5 @@
 /* Kitab service worker — keeps the app usable offline. Bump VERSION on each release. */
-const VERSION = 'kitab-v1.1.5';
+const VERSION = 'kitab-v1.2.0';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'epub.min.js', 'jszip.min.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
