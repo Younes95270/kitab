@@ -180,7 +180,13 @@ code{font-size:13px;overflow-wrap:anywhere}
 #reader{--sbg:var(--rbar);--sink:var(--rink);--mute:var(--rmute);--line:var(--rline);--bg:var(--rbg);--bg2:var(--rline);--ink:var(--rink)}
 .r-head,.r-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 calc(var(--sr) + 24px) 0 calc(var(--sl) + 24px);font-size:12px;color:var(--rmute);white-space:nowrap;overflow:hidden}
 .r-head{padding-top:var(--st);justify-content:center}
-.r-foot{padding-bottom:var(--sb)}
+.r-foot{padding-bottom:var(--sb);position:relative}
+.r-pos{border:0;background:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer}
+.r-prog{position:absolute;left:0;right:0;top:0;height:2px;background:var(--rline);display:block}
+.r-prog b{display:block;height:100%;width:0;background:var(--sun);opacity:.85}
+#viewer-wrap.spread::after{content:"";position:absolute;top:2%;bottom:2%;left:50%;width:44px;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.025) 40%,rgba(0,0,0,.06) 50%,rgba(0,0,0,.025) 60%,transparent)}
+#reader[data-theme=dark] #viewer-wrap.spread::after,#reader[data-theme=black] #viewer-wrap.spread::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.03) 50%,transparent)}
 .r-head span,.r-foot span{overflow:hidden;text-overflow:ellipsis}
 #viewer-wrap{position:relative;padding:0 calc(var(--sr) + var(--mx,40px)) 0 calc(var(--sl) + var(--mx,40px));overflow:hidden}
 #viewer{width:100%;height:100%}

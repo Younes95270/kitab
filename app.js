@@ -1,7 +1,7 @@
 /* Kitab — free ebook reader (PWA). No build step; epub.js + JSZip loaded before this file. */
 {
 'use strict';
-const VERSION = '1.3.1';
+const VERSION = '1.4.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,10 +44,11 @@ const DB = (() => {
 })();
 
 const settings = Object.assign({
-  font: 'iowan', size: 100, spacing: 1.5, margin: 'm', theme: 'white', columns: 'auto',
+  font: 'literata', size: 100, spacing: 1.5, margin: 'm', theme: 'white', columns: 'auto',
   proxy: '', translateTo: 'fr', sort: 'recent', filter: 'all', storeLang: ['fr', 'en'], storeSource: 'picks'
 }, LS.get('settings', {}));
 const save = () => LS.set('settings', settings);
+if (!settings.v2) { if (settings.font === 'iowan') settings.font = 'literata'; settings.v2 = 1; save(); }
 
 /* ------------------------------------------------------------------ ui helpers */
 let toastT;
@@ -508,6 +509,10 @@ body p,body div,body li,body blockquote,body dd{line-height:${settings.spacing}!
 body *{color:inherit!important;background-color:transparent!important}
 a,a *{color:${t.link}!important}
 img,svg,image{max-width:100%!important}
+img{max-height:92vh!important;object-fit:contain}
+body p{text-align:justify!important;-webkit-hyphens:auto!important;hyphens:auto!important;widows:2;orphans:2}
+h1,h2,h3{-webkit-hyphens:none!important;hyphens:none!important;line-height:1.25!important;text-align:center}
+h1,h2{margin-top:1.6em!important}
 section.epub-type-contains-word-titlepage h1,section.epub-type-contains-word-titlepage p,section.epub-type-contains-word-colophon h2,section.epub-type-contains-word-imprint h2,[epub\\:type~="title"][style*="-999"]{display:none!important}
 ${settings.theme === 'dark' || settings.theme === 'black' ? 'img{opacity:.88}' : ''}
 ::selection{background:${t.sel}}`;
@@ -518,10 +523,21 @@ function injectCSS(doc) {
   s.textContent = bookCSS();
 }
 let relayoutT;
+function setMeasure() {
+  const wrap = $('#viewer-wrap');
+  const W = window.innerWidth;
+  const base = MARGIN[settings.margin][1];
+  const spread = settings.columns !== 'single' && W >= 900;
+  // keep lines at a comfortable book measure (about 65–75 characters), like a printed page
+  const maxText = Math.round(660 * Math.max(1, settings.size / 100));
+  const mx = spread ? Math.max(base, (W - 2 * maxText - 80) / 2) : Math.max(base, (W - maxText) / 2);
+  wrap.style.setProperty('--mx', Math.round(mx) + 'px');
+  wrap.classList.toggle('spread', spread);
+}
 function applyReaderStyle(relayout = true) {
   const reader = $('#reader');
   reader.dataset.theme = settings.theme;
-  $('#viewer-wrap').style.setProperty('--mx', MARGIN[settings.margin][1] + 'px');
+  setMeasure();
   document.querySelector('meta[name=theme-color]').content = THEMES[settings.theme].bg;
   if (!R.rendition) return;
   try { R.rendition.getContents().forEach(c => injectCSS(c.document)); } catch {}
@@ -557,7 +573,7 @@ async function openBook(id) {
         .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
         .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
     });
-    R.book = book; R.rec = rec; R.loc = null; R.locReady = false; R.toc = [];
+    R.book = book; R.rec = rec; R.loc = null; R.locReady = false; R.toc = []; R.chEnds = null; R.lastTurn = null;
     const rendition = book.renderTo('viewer', {
       width: '100%', height: '100%', flow: 'paginated', manager: 'default',
       spread: settings.columns === 'single' ? 'none' : 'auto', minSpreadWidth: 900, allowScriptedContent: true
@@ -632,23 +648,50 @@ function onRelocated(loc) {
   $('#sheet-dict').hidden = true;
 }
 
+const spineIdx = cfi => { const m = /epubcfi\(\/6\/(\d+)/.exec(cfi || ''); return m ? +m[1] / 2 - 1 : -1; };
+function chapterEnds() {
+  if (R.chEnds || !R.locReady) return R.chEnds;
+  const ends = {}; const L = R.book.locations._locations || [];
+  L.forEach((c, i) => { ends[spineIdx(c)] = i; });
+  return (R.chEnds = ends);
+}
+const readSpeed = () => LS.get('speed', 1100); // characters per minute, learnt from your reading
+function learnSpeed(locIdx) {
+  const now = Date.now(), p = R.lastTurn;
+  R.lastTurn = { t: now, i: locIdx };
+  if (!p || locIdx <= p.i || locIdx - p.i > 3) return;
+  const min = (now - p.t) / 60000;
+  if (min < 0.08 || min > 4) return;
+  const cpm = (locIdx - p.i) * 1200 / min;
+  LS.set('speed', Math.round(readSpeed() * 0.85 + Math.min(4000, Math.max(300, cpm)) * 0.15));
+}
+const fmtMin = m => m < 1 ? 'Less than a minute' : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
 function updateFooter() {
   const loc = R.loc, rec = R.rec; if (!loc || !rec) return;
   const ch = chapterFor(loc.start.href);
-  $('#r-chapter').textContent = ch;
+  $('#r-head-title').textContent = ch || rec.title;
   if (R.locReady) {
     const total = R.book.locations.length();
-    const n = (R.book.locations.locationFromCfi(loc.start.cfi) || 0) + 1;
+    const idx = R.book.locations.locationFromCfi(loc.start.cfi) || 0;
     const pct = Math.round(rec.percent * 100);
-    $('#r-pos').textContent = `Loc ${n} of ${total} · ${pct}%`;
+    learnSpeed(idx);
+    const ends = chapterEnds() || {};
+    const end = ends[spineIdx(loc.start.cfi)];
+    const leftCh = end != null ? Math.max(0, end - idx + 1) * 1200 / readSpeed() : null;
+    const leftBook = Math.max(0, total - idx) * 1200 / readSpeed();
+    $('#r-chapter').textContent = `Page ${idx + 1} of ${total}`;
+    $('#r-pos').textContent = R.footMode === 'book' ? `${fmtMin(leftBook)} left in book · ${pct}%` : `${leftCh != null ? fmtMin(leftCh) + ' left in chapter' : ''} · ${pct}%`;
     const sl = $('#r-slider'); sl.disabled = false;
     if (!sl.matches(':active')) sl.value = Math.round(rec.percent * 1000);
     $('#r-slabel').textContent = `${ch ? ch + ' · ' : ''}${pct}%`;
+    $('#r-prog').style.width = (rec.percent * 100).toFixed(2) + '%';
   } else {
     const p = loc.start.displayed;
-    $('#r-pos').textContent = p ? `Page ${p.page} of ${p.total} in chapter` : '';
+    $('#r-chapter').textContent = p ? `Page ${p.page} of ${p.total} in this chapter` : '';
+    $('#r-pos').textContent = 'Counting pages…';
   }
 }
+$('#r-pos').addEventListener('click', () => { R.footMode = R.footMode === 'book' ? 'chapter' : 'book'; updateFooter(); });
 
 $('#r-slider').addEventListener('input', e => {
   if (!R.locReady) return;
@@ -716,8 +759,19 @@ $('#r-return').addEventListener('click', () => {
 $('#r-prev').addEventListener('click', () => R.rendition && R.rendition.prev());
 $('#r-next').addEventListener('click', () => R.rendition && R.rendition.next());
 
-function next() { if (!R.rendition) return; hideChrome(); R.rendition.next(); }
-function prev() { if (!R.rendition) return; hideChrome(); R.rendition.prev(); }
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+async function turn(dir) {
+  if (!R.rendition || R.turning) return;
+  hideChrome(); R.turning = true;
+  const v = $('#viewer');
+  try {
+    if (!calm.matches && v.animate) await v.animate([{ opacity: 1, transform: 'none' }, { opacity: .25, transform: `translateX(${dir * -18}px)` }], { duration: 90, easing: 'ease-in' }).finished;
+    await (dir > 0 ? R.rendition.next() : R.rendition.prev());
+    if (!calm.matches && v.animate) await v.animate([{ opacity: .25, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'ease-out' }).finished;
+  } catch {} finally { R.turning = false; }
+}
+function next() { turn(1); }
+function prev() { turn(-1); }
 function toggleChrome() {
   const r = $('#reader');
   if (!$('#sheet-aa').hidden || !$('#panel-toc').hidden || !$('#sheet-dict').hidden) { closeSheets(); return; }
@@ -728,7 +782,7 @@ function hideChrome() { $('#reader').classList.remove('chrome'); $$('#reader .sh
 let lastResize;
 window.addEventListener('resize', () => {
   clearTimeout(lastResize);
-  lastResize = setTimeout(() => { if (R.rendition) { const cfi = R.loc?.start?.cfi; try { R.rendition.resize(); if (cfi) R.rendition.display(cfi); } catch {} } }, 250);
+  lastResize = setTimeout(() => { setMeasure(); if (R.rendition) { const cfi = R.loc?.start?.cfi; try { R.rendition.resize(); if (cfi) R.rendition.display(cfi); } catch {} } }, 250);
 });
 
 $('#r-back').addEventListener('click', closeReader);
