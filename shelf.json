@@ -594,6 +594,28 @@
    "category": "Classics",
    "blurb": "Russia in the Napoleonic wars. Very long.",
    "size": 2411986
+  },
+  {
+   "id": "shelf:ibn-tufayl_hayy-ben-yaqdhan",
+   "file": "books/ibn-tufayl_hayy-ben-yaqdhan.epub",
+   "cover": "books/covers/ibn-tufayl_hayy-ben-yaqdhan.jpg",
+   "title": "Hayy ben Yaqdhân — Le philosophe autodidacte",
+   "author": "Ibn Thofaïl",
+   "lang": "fr",
+   "category": "Arabic classics",
+   "blurb": "Un enfant grandit seul sur une île et découvre le monde et Dieu par la raison. Roman andalou du XIIᵉ siècle.",
+   "size": 163879
+  },
+  {
+   "id": "shelf:ghazali_preservatif-de-l-erreur",
+   "file": "books/ghazali_preservatif-de-l-erreur.epub",
+   "cover": "books/covers/ghazali_preservatif-de-l-erreur.jpg",
+   "title": "Le Préservatif de l’erreur",
+   "author": "Al-Ghazâlî",
+   "lang": "fr",
+   "category": "Arabic classics",
+   "blurb": "Le doute, la philosophie, la quête de la certitude et le choix du soufisme : l’autobiographie spirituelle du grand penseur de Bagdad.",
+   "size": 155359
   }
  ]
 }
