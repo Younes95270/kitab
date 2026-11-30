@@ -1,7 +1,7 @@
 /* Kitab — free ebook reader (PWA). No build step; epub.js + JSZip loaded before this file. */
 {
 'use strict';
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -492,7 +492,7 @@ const SPACING = { 1.3: 'Tight', 1.5: 'Normal', 1.8: 'Airy' };
 const MARGIN = { s: ['Narrow', 18], m: ['Normal', 44], l: ['Wide', 90] };
 const COLUMNS = { auto: 'Two in landscape', single: 'Always one' };
 
-const R = { book: null, rendition: null, rec: null, loc: null, locReady: false, saveT: null, toc: [], busy: false };
+const R = { hist: [], book: null, rendition: null, rec: null, loc: null, locReady: false, saveT: null, toc: [], busy: false };
 
 function bookCSS() {
   const t = THEMES[settings.theme] || THEMES.white;
@@ -567,6 +567,10 @@ async function openBook(id) {
     rendition.on('relocated', onRelocated);
     rendition.on('selected', onSelected);
     rendition.on('keyup', onKey);
+    rendition.on('linkClicked', () => { if (R.loc) { R.hist.push(R.loc.start.cfi); updateReturn(); } });
+    const ls = LS.get('pos.' + rec.id, null);
+    if (ls && ls.cfi && (!rec.cfi || (ls.at || 0) > (rec.posAt || 0))) rec.cfi = ls.cfi;
+    R.hist = []; updateReturn();
     try { await rendition.display(rec.cfi || undefined); }
     catch { await rendition.display(); }
 
@@ -619,11 +623,12 @@ function chapterFor(href) {
 function onRelocated(loc) {
   R.loc = loc;
   const rec = R.rec; if (!rec) return;
-  rec.cfi = loc.start.cfi;
+  rec.cfi = loc.start.cfi; rec.posAt = Date.now();
+  LS.set('pos.' + rec.id, { cfi: rec.cfi, at: rec.posAt });
   if (R.locReady) rec.percent = R.book.locations.percentageFromCfi(loc.start.cfi) || 0;
   if (loc.atEnd) { rec.percent = 1; rec.status = 'finished'; }
   else if (rec.status === 'finished' && rec.percent < .98) rec.status = 'reading';
-  updateFooter(); updateMarkIcon(); persist();
+  updateFooter(); updateMarkIcon(); flushSave();
   $('#sheet-dict').hidden = true;
 }
 
@@ -652,7 +657,7 @@ $('#r-slider').addEventListener('input', e => {
 $('#r-slider').addEventListener('change', e => {
   if (!R.locReady) return;
   const cfi = R.book.locations.cfiFromPercentage(e.target.value / 1000);
-  if (cfi) R.rendition.display(cfi);
+  if (cfi) jumpTo(cfi);
 });
 
 /* ---- gestures inside the book frame ---- */
@@ -692,6 +697,25 @@ function onKey(e) {
   else if (e.key === 'Escape') { if (!$('#scrim').hidden || !$('#panel-toc').hidden || !$('#sheet-aa').hidden || !$('#sheet-dict').hidden) closeSheets(); else closeReader(); }
 }
 window.addEventListener('keydown', onKey);
+/* ---- "back to where you were" after a jump (contents, bookmark, slider, link) ---- */
+function jumpTo(target) {
+  if (!R.rendition) return;
+  if (R.loc) { const c = R.loc.start.cfi; if (R.hist[R.hist.length - 1] !== c) R.hist.push(c); }
+  updateReturn();
+  R.rendition.display(target);
+}
+function updateReturn() {
+  const b = $('#r-return'); if (!b) return;
+  const n = (R.hist || []).length;
+  b.hidden = !n;
+}
+$('#r-return').addEventListener('click', () => {
+  const c = R.hist.pop(); updateReturn();
+  if (c && R.rendition) R.rendition.display(c);
+});
+$('#r-prev').addEventListener('click', () => R.rendition && R.rendition.prev());
+$('#r-next').addEventListener('click', () => R.rendition && R.rendition.next());
+
 function next() { if (!R.rendition) return; hideChrome(); R.rendition.next(); }
 function prev() { if (!R.rendition) return; hideChrome(); R.rendition.prev(); }
 function toggleChrome() {
@@ -750,8 +774,8 @@ function renderToc() {
 $('#toc-body').addEventListener('click', e => {
   const a = e.target.closest('[data-t],[data-b],[data-x]'); if (!a) return;
   e.preventDefault();
-  if (a.dataset.t != null) { R.rendition.display(R.toc[+a.dataset.t].href); hideChrome(); }
-  else if (a.dataset.b != null) { R.rendition.display(R.rec.bookmarks[+a.dataset.b].cfi); hideChrome(); }
+  if (a.dataset.t != null) { jumpTo(R.toc[+a.dataset.t].href); hideChrome(); }
+  else if (a.dataset.b != null) { jumpTo(R.rec.bookmarks[+a.dataset.b].cfi); hideChrome(); }
   else { R.rec.bookmarks.splice(+a.dataset.x, 1); persist(); renderToc(); updateMarkIcon(); }
 });
 $('#toc-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tocTab = b.dataset.v; renderToc(); } });

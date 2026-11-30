@@ -145,8 +145,13 @@
     <button class="ib" id="r-aa" aria-label="Display settings"><span class="aa">Aa</span></button>
     <button class="ib" id="r-mark" aria-label="Bookmark"><svg><use href="#i-mark"/></svg></button>
   </div>
+  <button id="r-return" class="r-return" hidden><svg><use href="#i-back"/></svg>Back to where you were</button>
   <div id="r-bottom" class="r-bar">
-    <input id="r-slider" type="range" min="0" max="1000" value="0" aria-label="Position in book">
+    <div class="r-nav">
+      <button class="ib" id="r-prev" aria-label="Previous page"><svg><use href="#i-back"/></svg></button>
+      <input id="r-slider" type="range" min="0" max="1000" value="0" aria-label="Position in book">
+      <button class="ib flip" id="r-next" aria-label="Next page"><svg><use href="#i-back"/></svg></button>
+    </div>
     <div id="r-slabel" class="hint"></div>
   </div>
 
