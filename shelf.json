@@ -2,6 +2,28 @@
  "title": "Claude's picks",
  "books": [
   {
+   "id": "shelf:galland_les-mille-et-une-nuits-contes-choisis",
+   "file": "books/galland_les-mille-et-une-nuits-contes-choisis.epub",
+   "cover": "books/covers/galland_les-mille-et-une-nuits-contes-choisis.jpg",
+   "title": "Les Mille et Une Nuits — Contes choisis",
+   "author": "Antoine Galland (trad.)",
+   "lang": "fr",
+   "category": "Arabic classics",
+   "blurb": "Les contes les plus célèbres, avec les gravures de Godefroy Durand.",
+   "size": 1154719
+  },
+  {
+   "id": "shelf:galland_les-mille-et-une-nuits-tome-1",
+   "file": "books/galland_les-mille-et-une-nuits-tome-1.epub",
+   "cover": "books/covers/galland_les-mille-et-une-nuits-tome-1.jpg",
+   "title": "Les Mille et Une Nuits — Tome premier",
+   "author": "Antoine Galland (trad.)",
+   "lang": "fr",
+   "category": "Arabic classics",
+   "blurb": "Shéhérazade, le Marchand et le Génie, le Pêcheur, les trois Calenders… Le texte de 1704.",
+   "size": 410155
+  },
+  {
    "id": "shelf:robert-e-howard_conan-stories",
    "file": "books/robert-e-howard_conan-stories.epub",
    "cover": "books/covers/robert-e-howard_conan-stories.jpg",
