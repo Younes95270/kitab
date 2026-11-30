@@ -24,6 +24,17 @@
    "size": 410155
   },
   {
+   "id": "shelf:ibn-battuta_voyages",
+   "file": "books/ibn-battuta_voyages.epub",
+   "cover": "books/covers/ibn-battuta_voyages.jpg",
+   "title": "Voyages d’Ibn Battûta",
+   "author": "Ibn Battûta",
+   "lang": "fr",
+   "category": "Arabic classics",
+   "blurb": "30 ans de voyage, de Tanger à la Chine, du Mali aux steppes russes. Les 4 volumes complets.",
+   "size": 932256
+  },
+  {
    "id": "shelf:robert-e-howard_conan-stories",
    "file": "books/robert-e-howard_conan-stories.epub",
    "cover": "books/covers/robert-e-howard_conan-stories.jpg",
